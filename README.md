@@ -281,7 +281,9 @@ With `dotfiles.apps.lazyvim.enable`, the first rebuild copies the vendored
 `editor.snacks_picker` extra enabled, so the dashboard picker works without a
 standalone `fzf` binary. If you enable LazyVim's `lang.nix` extra via
 `:LazyExtras`, its `nil` language server, `nixfmt` formatter, and `statix`
-linter are already available from `modules/system/packages/dev.nix`. Run `nvim`
+linter are already available from `modules/system/packages/dev.nix`; the vendored
+`lua/plugins/nix.lua` marks `nil_ls` as `mason = false` so Mason doesn't try to
+rebuild it from source with Cargo. Run `nvim`
 once after the switch: lazy.nvim clones itself and installs the LazyVim plugins
 into `~/.local/share/nvim`, which needs network access the first time.
 
