@@ -40,7 +40,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nhx.url = "github:Ra77a3l3-jar/nhx";
+    # Not a flake: provides Noctalia's lazyvim theme template files.
+    community-templates = {
+      url = "github:noctalia-dev/community-templates";
+      flake = false;
+    };
+
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+
+    # No nixpkgs.follows: its pinned nixpkgs is what the tokidoki cache builds
+    # against, so following ours would compile proton-cachyos locally.
+    nix-gaming-edge.url = "github:powerofthe69/nix-gaming-edge";
 
   };
 

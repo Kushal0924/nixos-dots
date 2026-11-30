@@ -66,15 +66,15 @@ imports = [
     │
     ├── system/                   required everywhere
     │   ├── default.nix           aggregator + system.stateVersion + greeter/Umbriel imports
-    │   ├── boot.nix              kernel (linuxPackages_latest), GRUB on EFI
+    │   ├── boot.nix              CachyOS kernel + pinned overlay, GRUB on EFI
     │   ├── desktop.nix           umbriel, greeter, pipewire, libinput, dconf, keyring, xwayland
     │   ├── fonts.nix             mono, nerd fonts, emoji
     │   ├── home-manager.nix      HM as a NixOS module, points at ../home
-    │   ├── nix.nix               flakes features, allowUnfree, direnv
+    │   ├── nix.nix               flakes features, allowUnfree, binary caches, direnv
     │   ├── packages/             environment.systemPackages
     │   │   ├── apps.nix          gated GUI apps (foliate, krita, libreoffice, obsidian, spotify, vesktop)
     │   │   ├── cli.nix           fetch, wget
-    │   │   ├── dev.nix           gcc, git, lazygit, neovim, nh, nodejs, opencode, devenv
+    │   │   ├── dev.nix           fd, gcc, git, lazygit, neovim, nh, nodejs, opencode, ripgrep, devenv
     │   │   ├── media.nix         file/image tools, nautilus, viewers, gvfs, pavucontrol
     │   │   ├── nix-ld.nix        programs.nix-ld
     │   │   ├── terminal.nix      kitty
@@ -88,7 +88,7 @@ imports = [
         ├── default.nix           identity, session path, stateVersion, HM imports
         ├── packages.nix          ani-cli, awww, btop, fnm, grc, pokeget-rs
         ├── shell.nix             fish, fnm, grc
-        ├── apps/                 bonfire, fastfetch, microfetch, mime, nautilus, vscode
+        ├── apps/                 bonfire, fastfetch, lazyvim, microfetch, mime, nautilus, vscode
         └── desktop/
             ├── noctalia.nix      session shell: theme, wallpaper
             ├── misc.nix          xdg-terminal-exec default (kitty), dconf window-buttons
@@ -262,6 +262,7 @@ asks for.
 | `dotfiles.apps.fastfetch.enable` | `modules/home/apps/fastfetch.nix` | off |
 | `dotfiles.apps.foliate.enable` | `modules/system/packages/apps.nix` (Foliate) | off |
 | `dotfiles.apps.krita.enable` | `modules/system/packages/apps.nix` (Krita) | off |
+| `dotfiles.apps.lazyvim.enable` | `modules/home/apps/lazyvim.nix` (upstream LazyVim starter + Noctalia theme template) | off |
 | `dotfiles.apps.libreoffice.enable` | `modules/system/packages/apps.nix` (LibreOffice) | off |
 | `dotfiles.apps.microfetch.enable` | `modules/home/apps/microfetch.nix` (microfetch in the user profile) | off |
 | `dotfiles.apps.mime.enable` | `modules/home/apps/mime.nix` (Celluloid/Loupe/Evince/Foliate defaults) | off |

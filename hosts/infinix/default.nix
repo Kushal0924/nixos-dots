@@ -50,10 +50,10 @@
       foliate = {
         enable = true;
       };
-      helix = {
+      krita = {
         enable = true;
       };
-      krita = {
+      lazyvim = {
         enable = true;
       };
       libreoffice = {

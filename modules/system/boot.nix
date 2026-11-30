@@ -1,13 +1,18 @@
 # Kernel and bootloader.
 {
+  inputs,
   pkgs,
   ...
 }:
 
 {
-  # Newest stable kernel available in nixpkgs, rather than whatever the
-  # `linux` alias points at.
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  # The pinned overlay exposes kernels built against the exact nixpkgs revision
+  # in nix-cachyos-kernel, so the cached binaries can be used. It only adds
+  # `pkgs.cachyosKernels.*`; the rest of the system still uses our nixpkgs.
+  nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ];
+
+  # CachyOS patches and tunings on the latest kernel.
+  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
 
   boot.loader = {
     efi = {

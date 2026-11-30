@@ -7,68 +7,83 @@
   ...
 }:
 
-lib.mkIf config.dotfiles.features.gaming.enable {
-  nixpkgs.overlays = [ inputs.millennium.overlays.default ];
+{
+  # Imported unconditionally so its options exist even on hosts that leave the
+  # gaming feature off.
+  imports = [ inputs.nix-gaming-edge.nixosModules.mesa-cache-cleanup ];
 
-  programs.steam = {
-    enable = true;
-    protontricks.enable = true;
-    package = pkgs.millennium-steam;
-    remotePlay.openFirewall = true;
-    dedicatedServer.openFirewall = true;
-    localNetworkGameTransfers.openFirewall = true;
-    # Extra packages to make available inside Steam's FHS environment
-    extraPackages = with pkgs; [
-      gamescope
-      mangohud
+  config = lib.mkIf config.dotfiles.features.gaming.enable {
+    nixpkgs.overlays = [
+      inputs.millennium.overlays.default
+      inputs.nix-gaming-edge.overlays.proton-cachyos
     ];
-  };
 
-  # Enable GameMode for performance optimizations on demand
-  programs.gamemode = {
-    enable = true;
-    settings = {
-      general = {
-        renice = 10;
-      };
-      custom = {
-        start = "${pkgs.libnotify}/bin/notify-send 'GameMode' 'Optimizations Activated'";
-        end = "${pkgs.libnotify}/bin/notify-send 'GameMode' 'Optimizations Deactivated'";
+    # Purge stale shader caches whenever the Mesa version changes. This tracks
+    # config.hardware.graphics.package, i.e. nixpkgs' stable Mesa now.
+    services.mesa-cache-cleanup.enable = true;
+
+    programs.steam = {
+      enable = true;
+      protontricks.enable = true;
+      package = pkgs.millennium-steam;
+      # Proton CachyOS as a selectable Steam compat tool.
+      extraCompatPackages = [ pkgs.proton-cachyos ];
+      remotePlay.openFirewall = true;
+      dedicatedServer.openFirewall = true;
+      localNetworkGameTransfers.openFirewall = true;
+      # Extra packages to make available inside Steam's FHS environment
+      extraPackages = with pkgs; [
+        gamescope
+        mangohud
+      ];
+    };
+
+    # Enable GameMode for performance optimizations on demand
+    programs.gamemode = {
+      enable = true;
+      settings = {
+        general = {
+          renice = 10;
+        };
+        custom = {
+          start = "${pkgs.libnotify}/bin/notify-send 'GameMode' 'Optimizations Activated'";
+          end = "${pkgs.libnotify}/bin/notify-send 'GameMode' 'Optimizations Deactivated'";
+        };
       };
     };
+
+    # Essential drivers and graphics setup (32-bit driver support for games)
+    hardware.graphics = {
+      enable = true;
+      enable32Bit = true;
+    };
+
+    # Kernel tuning for performance
+    boot.kernel.sysctl = {
+      # Increase memory map count for modern memory-heavy games (e.g., Starfield, Hogwarts Legacy)
+      "vm.max_map_count" = 2147483642;
+    };
+
+    environment.systemPackages = with pkgs; [
+      # Launchers & Compatibility Layers
+      bottles
+      protonup-qt
+      wineWow64Packages.staging
+      winetricks
+      melonds
+      mgba
+      antimicrox
+
+      # Performance & HUD Tools
+      gamescope
+      mangohud
+
+      # System Utilities
+      gparted
+      pciutils
+    ];
+
+    # Controller support (Xbox, PlayStation, Nintendo Switch)
+    hardware.xpadneo.enable = true; # Enhanced Xbox controller driver
   };
-
-  # Essential drivers and graphics setup (32-bit driver support for games)
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
-  };
-
-  # Kernel tuning for performance
-  boot.kernel.sysctl = {
-    # Increase memory map count for modern memory-heavy games (e.g., Starfield, Hogwarts Legacy)
-    "vm.max_map_count" = 2147483642;
-  };
-
-  environment.systemPackages = with pkgs; [
-    # Launchers & Compatibility Layers
-    bottles
-    protonup-qt
-    wineWow64Packages.staging
-    winetricks
-    melonds
-    mgba
-    antimicrox
-
-    # Performance & HUD Tools
-    gamescope
-    mangohud
-
-    # System Utilities
-    gparted
-    pciutils
-  ];
-
-  # Controller support (Xbox, PlayStation, Nintendo Switch)
-  hardware.xpadneo.enable = true; # Enhanced Xbox controller driver
 }

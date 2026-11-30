@@ -8,11 +8,10 @@
 {
   imports = [
     inputs.luciole.homeModules.default
-    inputs.nhx.homeManagerModules.nhx
     ./bonfire-module.nix
     ./bonfire.nix
     ./fastfetch.nix
-    ./helix.nix
+    ./lazyvim
     ./luciole.nix
     ./microfetch.nix
     ./mime.nix

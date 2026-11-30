@@ -43,7 +43,7 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
         mode = "forced";
         button_position = "left";
         button_corner_radius = 0;
-        font = "Annotation Mono 10";
+        font = "JetBrainsMono NF 10";
       };
 
       blur = {

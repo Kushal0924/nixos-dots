@@ -52,11 +52,11 @@ in
       foliate = {
         enable = app "Foliate";
       };
-      helix = {
-        enable = app "Helix";
-      };
       krita = {
         enable = app "Krita";
+      };
+      lazyvim = {
+        enable = app "LazyVim";
       };
       libreoffice = {
         enable = app "LibreOffice";

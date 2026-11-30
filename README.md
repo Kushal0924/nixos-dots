@@ -35,7 +35,7 @@ Modular NixOS + Home Manager configuration, migrated and reorganized from `~/Nix
 │   │
 │   ├── system/                   required on any host
 │   │   ├── default.nix           aggregates the files below + system.stateVersion
-│   │   ├── boot.nix               kernel (linuxPackages_latest) and GRUB on EFI
+│   │   ├── boot.nix               CachyOS kernel + pinned overlay, GRUB on EFI
 │   │   ├── desktop.nix           umbriel, greeter, pipewire, dconf, keyring, xwayland (behind dotfiles.desktop)
 │   │   ├── fonts.nix             system fonts (mono, nerd fonts, emoji)
 │   │   ├── home-manager.nix      HM as a NixOS module, points at ../home
@@ -44,7 +44,7 @@ Modular NixOS + Home Manager configuration, migrated and reorganized from `~/Nix
 │   │   │   ├── default.nix
 │   │   │   ├── apps.nix          gated GUI apps (foliate, krita, libreoffice, obsidian, spotify, vesktop)
 │   │   │   ├── cli.nix           fetch, wget
-│   │   │   ├── dev.nix           git, gcc, neovim, nh, lazygit, nodejs, devenv, opencode
+│   │   │   ├── dev.nix           fd, gcc, git, lazygit, neovim, nh, nodejs, opencode, ripgrep, devenv
 │   │   │   ├── media.nix         file/image tools, nautilus + viewers, gvfs, pavucontrol
 │   │   │   ├── nix-ld.nix        programs.nix-ld library list
 │   │   │   ├── terminal.nix      kitty
@@ -68,6 +68,8 @@ Modular NixOS + Home Manager configuration, migrated and reorganized from `~/Nix
 │       │   ├── default.nix
 │       │   ├── bonfire.nix        Bonfire new-tab page (local server + Noctalia palette)
 │       │   ├── fastfetch.nix
+│       │   ├── lazyvim.nix        LazyVim starter + Noctalia theme template
+│       │   │   └── starter/       upstream LazyVim/starter files, copied on first switch
 │       │   ├── microfetch.nix    user-profile microfetch package
 │       │   ├── mime.nix          MIME defaults (Celluloid/Loupe/Evince)
 │       │   ├── nautilus.nix      nautilus-python + open-in-kitty script
@@ -93,7 +95,7 @@ Modular NixOS + Home Manager configuration, migrated and reorganized from `~/Nix
 
 | File | Purpose |
 | --- | --- |
-| `flake.nix` | Declares inputs (nixpkgs-unstable, home-manager, treefmt-nix, umbriel, noctalia, noctalia-greeter, helium, millennium, bonfire), a `nixosConfigurations.<host>` for every directory in `hosts/`, the treefmt-based `formatter`, a `checks.lint` derivation, and a dev shell with deadnix/nixfmt/statix. Each host also gets `modules/options.nix` and `inputs` as special args. |
+| `flake.nix` | Declares inputs (nixpkgs-unstable, home-manager, treefmt-nix, umbriel, noctalia, noctalia-greeter, helium, millennium, bonfire, community-templates, nix-cachyos-kernel), a `nixosConfigurations.<host>` for every directory in `hosts/`, the treefmt-based `formatter`, a `checks.lint` derivation, and a dev shell with deadnix/nixfmt/statix. Each host also gets `modules/options.nix` and `inputs` as special args. |
 | `flake.lock` | Exact input revisions. Regenerated automatically whenever inputs change. |
 | `statix.toml` | Excludes generated `hosts/*/hardware-configuration.nix` from linting. |
 
@@ -115,6 +117,7 @@ it asks for.
 | `dotfiles.apps.fastfetch.enable` | `modules/home/apps/fastfetch.nix` |
 | `dotfiles.apps.foliate.enable` | `modules/system/packages/apps.nix` |
 | `dotfiles.apps.krita.enable` | `modules/system/packages/apps.nix` |
+| `dotfiles.apps.lazyvim.enable` | `modules/home/apps/lazyvim.nix` (LazyVim starter + Noctalia theme template) |
 | `dotfiles.apps.libreoffice.enable` | `modules/system/packages/apps.nix` |
 | `dotfiles.apps.microfetch.enable` | `modules/home/apps/microfetch.nix` |
 | `dotfiles.apps.mime.enable` | `modules/home/apps/mime.nix` (Celluloid/Loupe/Evince/Foliate defaults) |
@@ -177,13 +180,42 @@ journalctl -k -b | grep essx8336   # expect quirk mask 0x200 + "headphone GPIO n
 wpctl status                       # expect "Internal Microphone" under Sources
 ```
 
+### CachyOS kernel
+
+`boot.kernelPackages` is
+`pkgs.cachyosKernels.linuxPackages-cachyos-latest`, from the `release` branch of
+[xddxdd/nix-cachyos-kernel](https://github.com/xddxdd/nix-cachyos-kernel). The
+`pinned` overlay exposes its kernels without replacing the rest of our
+nixpkgs; it keeps the kernels on the nixpkgs revision they were built against,
+so `cache.lantian.pub/lantian` can serve them. That cache is declared in
+`modules/system/nix.nix`. The upstream flake also advertises it via
+`nixConfig`, but Nix only honours `nixConfig` from the **top-level** flake, not
+from inputs, so `--accept-flake-config` is not enough here. On a machine that
+has not applied this config yet, pass the cache explicitly on the first
+rebuild. `nh` elevates to root, which Nix requires before it will accept a
+new substituter; as a plain user the settings below are ignored.
+
+```bash
+nh os switch ~/.dotfiles#infinix \
+  --option extra-substituters https://cache.lantian.pub/lantian \
+  --option extra-trusted-public-keys 'lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ='
+```
+
+Without those options the kernel is compiled locally. After that rebuild,
+`/etc/nix/nix.conf` has the cache permanently. Update the kernel with
+`nix flake update nix-cachyos-kernel`.
+
+The ES8336 driver patch is built against `config.boot.kernelPackages`, so it
+follows whatever kernel is selected here. Switching to an LTO variant would
+also need the LLVM module helper described in the upstream README.
+
 ### `modules/system` — required everywhere
 
 | File | Purpose |
 | --- | --- |
 | `default.nix` | Imports every system module and sets `system.stateVersion = "26.05"`. |
-| `boot.nix` | `boot.kernelPackages = pkgs.linuxPackages_latest` and GRUB on EFI. |
-| `nix.nix` | Enables `nix-command`/`flakes` experimental features, `nixpkgs.config.allowUnfree`, and direnv with `loadInNixShell` and nix-direnv. |
+| `boot.nix` | Applies `inputs.nix-cachyos-kernel.overlays.pinned` and sets `boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest`, plus GRUB on EFI. The pinned overlay keeps the kernel on the nixpkgs revision it was cached against; change the variant here if needed (e.g. `linuxPackages-cachyos-lts`). |
+| `nix.nix` | Enables `nix-command`/`flakes` experimental features, `nixpkgs.config.allowUnfree`, direnv with `loadInNixShell` and nix-direnv, and the Noctalia + lantian binary caches. |
 | `home-manager.nix` | Imports HM's NixOS module; `useGlobalPkgs`/`useUserPackages` on, backups named `*.backup`, `inputs` + `userName` passed through as special args, and the user's config set to `../home`. |
 | `desktop.nix` | The graphical session, behind `dotfiles.desktop`: `programs.umbriel` (flake build + its portal) and `pkgs.xwayland` for its X11 apps; noctalia-greeter display manager (cursor/keyboard settings, Umbriel as the only session), libinput, `programs.dconf.enable`, `services.gnome.gnome-keyring` for the Secret Service API, pipewire + pulse. |
 | `services.nix` | NetworkManager, redistributable firmware, Bluetooth, power-profiles-daemon/upower/`HandlePowerKey = "ignore"`, and `security.polkit` plus the `polkit-gnome-authentication-agent-1` user unit. |
@@ -212,6 +244,7 @@ wpctl status                       # expect "Internal Microphone" under Sources
 | `apps/default.nix` | Imports one file per opt-in app. |
 | `apps/bonfire.nix` | `programs.bonfire` (`apps.bonfire`): serves a WebGL new-tab page on `127.0.0.1:8420` and registers its `bonfire.css` template with Noctalia, so the page follows the wallpaper palette. |
 | `apps/fastfetch.nix` | `programs.fastfetch.enable` (`apps.fastfetch`). |
+| `apps/lazyvim.nix` | Copies the vendored upstream LazyVim starter into a mutable `~/.config/nvim` on first switch, seeds `lazyvim.json`, and registers Noctalia's `lazyvim` template so `colors/noctalia.lua` follows the wallpaper palette (`apps.lazyvim`, plus `desktop` for the theme hook). |
 | `apps/microfetch.nix` | `pkgs.microfetch` in the user profile (`apps.microfetch`); no Home Manager module exists. |
 | `apps/mime.nix` | MIME defaults for Celluloid/Loupe/Evince (`apps.mime`). |
 | `apps/nautilus.nix` | nautilus-python and the `open-in-kitty` script (`apps.nautilus`). |
@@ -239,6 +272,25 @@ Override](https://addons.mozilla.org/en-US/firefox/addon/new-tab-override/) with
 *Custom URL* — at `http://127.0.0.1:8420/`, and enable *Set focus to the web
 page instead of the address bar*. The service is `systemctl --user status
 bonfire`; its port lives in `modules/home/apps/bonfire.nix`.
+
+### LazyVim
+
+With `dotfiles.apps.lazyvim.enable`, the first rebuild copies the vendored
+[LazyVim starter](https://github.com/LazyVim/starter) into `~/.config/nvim`
+(existing files are never overwritten) and seeds `lazyvim.json` with the
+`editor.snacks_picker` extra enabled, so the dashboard picker works without a
+standalone `fzf` binary. Run `nvim` once after the switch: lazy.nvim clones
+itself and installs the LazyVim plugins into `~/.local/share/nvim`, which needs
+network access the first time.
+
+Noctalia's `lazyvim` community template is registered under
+`programs.noctalia.settings.theme.templates.user.lazyvim`. It writes the
+self-contained `~/.config/nvim/colors/noctalia.lua` colourscheme and the
+`lua/plugins/noctalia.lua` spec that selects it. Palette changes signal
+running Neovim sessions with `SIGUSR1`, so open editors reload the theme
+without a restart. Keep the config directory mutable — do not manage
+`~/.config/nvim` as a Home Manager symlink — or the template and lazy.nvim
+cannot write their files.
 
 ---
 
