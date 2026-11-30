@@ -74,7 +74,7 @@ imports = [
     │   ├── packages/             environment.systemPackages
     │   │   ├── apps.nix          gated GUI apps (foliate, krita, libreoffice, obsidian, spotify, vesktop)
     │   │   ├── cli.nix           fetch, wget
-    │   │   ├── dev.nix           fd, gcc, git, lazygit, neovim, nh, nodejs, opencode, ripgrep, devenv
+    │   │   ├── dev.nix           fd, gcc, git, lazygit, neovim, nh, nil, nixfmt, nodejs, opencode, ripgrep, statix, devenv
     │   │   ├── media.nix         file/image tools, nautilus, viewers, gvfs, pavucontrol
     │   │   ├── nix-ld.nix        programs.nix-ld
     │   │   ├── terminal.nix      kitty

@@ -12,9 +12,12 @@
     # nix CLI helper: `nh os switch`, `nh home build`, ...
     nh
     neovim
+    nil
+    nixfmt
     nodejs
     opencode
     ripgrep
+    statix
 
     devenv
   ];

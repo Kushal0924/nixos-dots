@@ -44,7 +44,7 @@ Modular NixOS + Home Manager configuration, migrated and reorganized from `~/Nix
 │   │   │   ├── default.nix
 │   │   │   ├── apps.nix          gated GUI apps (foliate, krita, libreoffice, obsidian, spotify, vesktop)
 │   │   │   ├── cli.nix           fetch, wget
-│   │   │   ├── dev.nix           fd, gcc, git, lazygit, neovim, nh, nodejs, opencode, ripgrep, devenv
+│   │   │   ├── dev.nix           fd, gcc, git, lazygit, neovim, nh, nil, nixfmt, nodejs, opencode, ripgrep, statix, devenv
 │   │   │   ├── media.nix         file/image tools, nautilus + viewers, gvfs, pavucontrol
 │   │   │   ├── nix-ld.nix        programs.nix-ld library list
 │   │   │   ├── terminal.nix      kitty
@@ -279,9 +279,11 @@ With `dotfiles.apps.lazyvim.enable`, the first rebuild copies the vendored
 [LazyVim starter](https://github.com/LazyVim/starter) into `~/.config/nvim`
 (existing files are never overwritten) and seeds `lazyvim.json` with the
 `editor.snacks_picker` extra enabled, so the dashboard picker works without a
-standalone `fzf` binary. Run `nvim` once after the switch: lazy.nvim clones
-itself and installs the LazyVim plugins into `~/.local/share/nvim`, which needs
-network access the first time.
+standalone `fzf` binary. If you enable LazyVim's `lang.nix` extra via
+`:LazyExtras`, its `nil` language server, `nixfmt` formatter, and `statix`
+linter are already available from `modules/system/packages/dev.nix`. Run `nvim`
+once after the switch: lazy.nvim clones itself and installs the LazyVim plugins
+into `~/.local/share/nvim`, which needs network access the first time.
 
 Noctalia's `lazyvim` community template is registered under
 `programs.noctalia.settings.theme.templates.user.lazyvim`. It writes the
