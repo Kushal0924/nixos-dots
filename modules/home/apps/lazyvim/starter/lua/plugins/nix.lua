@@ -8,6 +8,16 @@ return {
         nil_ls = {
           mason = false,
           cmd = { "nil" },
+          settings = {
+            -- Avoid the "Some flake inputs are not available" prompt.
+            ["nil"] = {
+              nix = {
+                flake = {
+                  autoArchive = true,
+                },
+              },
+            },
+          },
         },
       },
     },
