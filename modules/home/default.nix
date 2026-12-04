@@ -9,6 +9,7 @@
   imports = [
     ./apps
     ./desktop
+    ./git.nix
     ./packages.nix
     ./shell.nix
 

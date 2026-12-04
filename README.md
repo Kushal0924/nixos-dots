@@ -238,7 +238,8 @@ also need the LLVM module helper described in the upstream README.
 
 | File | Purpose |
 | --- | --- |
-| `default.nix` | HM entry point: `home.username`/`homeDirectory` from `userName`, `home.sessionPath` (`~/.local/bin`, `~/.npm-global/bin`), `home.stateVersion`, `programs.home-manager.enable`, and imports for `./apps`, `./desktop`, `./packages.nix`, `./shell.nix` plus the Noctalia and Umbriel HM modules (imported unconditionally; their settings are what `dotfiles.desktop` gates). |
+| `default.nix` | HM entry point: `home.username`/`homeDirectory` from `userName`, `home.sessionPath` (`~/.local/bin`, `~/.npm-global/bin`), `home.stateVersion`, `programs.home-manager.enable`, and imports for `./apps`, `./desktop`, `./git.nix`, `./packages.nix`, `./shell.nix` plus the Noctalia and Umbriel HM modules (imported unconditionally; their settings are what `dotfiles.desktop` gates). |
+| `git.nix` | `programs.git` enabled (the `programs.gh` credential helper is written through `programs.git.settings`) and `programs.gh` with `gitCredentialHelper.enable` for github.com and gist.github.com. |
 | `packages.nix` | User-profile packages: ani-cli, awww, btop, fnm, grc, pokeget-rs. |
 | `shell.nix` | fish enabled, greeting disabled, `fnm env --use-on-cd`, grc plugin. |
 | `apps/default.nix` | Imports one file per opt-in app. |
