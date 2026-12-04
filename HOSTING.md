@@ -75,7 +75,7 @@ imports = [
     │   │   ├── apps.nix          gated GUI apps (foliate, krita, libreoffice, obsidian, spotify, vesktop)
     │   │   ├── cli.nix           fetch, wget
     │   │   ├── dev.nix           fd, gcc, git, lazygit, neovim, nh, nil, nixfmt, nodejs, opencode, ripgrep, statix, devenv
-    │   │   ├── media.nix         file/image tools, nautilus, viewers, gvfs, pavucontrol
+    │   │   ├── media.nix         file/image tools, luciole, viewers, gvfs, pavucontrol
     │   │   ├── nix-ld.nix        programs.nix-ld
     │   │   ├── terminal.nix      kitty
     │   │   └── themes.nix        adw-gtk3, icons, cursors
@@ -88,7 +88,7 @@ imports = [
         ├── default.nix           identity, session path, stateVersion, HM imports
         ├── packages.nix          ani-cli, awww, btop, fnm, grc, pokeget-rs
         ├── shell.nix             fish, fnm, grc
-        ├── apps/                 bonfire, fastfetch, lazyvim, microfetch, mime, nautilus, vscode
+        ├── apps/                 bonfire, fastfetch, lazyvim, luciole, microfetch, mime, vscode
         └── desktop/
             ├── noctalia.nix      session shell: theme, wallpaper
             ├── misc.nix          xdg-terminal-exec default (kitty), dconf window-buttons
@@ -264,9 +264,9 @@ asks for.
 | `dotfiles.apps.krita.enable` | `modules/system/packages/apps.nix` (Krita) | off |
 | `dotfiles.apps.lazyvim.enable` | `modules/home/apps/lazyvim.nix` (upstream LazyVim starter + Noctalia theme template) | off |
 | `dotfiles.apps.libreoffice.enable` | `modules/system/packages/apps.nix` (LibreOffice) | off |
+| `dotfiles.apps.luciole.enable` | `modules/home/apps/luciole.nix` (Luciole + default `inode/directory` handler) | off |
 | `dotfiles.apps.microfetch.enable` | `modules/home/apps/microfetch.nix` (microfetch in the user profile) | off |
 | `dotfiles.apps.mime.enable` | `modules/home/apps/mime.nix` (Celluloid/Loupe/Evince/Foliate defaults) | off |
-| `dotfiles.apps.nautilus.enable` | `modules/home/apps/nautilus.nix` (nautilus-python, open-in-kitty) | off |
 | `dotfiles.apps.obsidian.enable` | `modules/system/packages/apps.nix` (Obsidian) | off |
 | `dotfiles.apps.spotify.enable` | `modules/system/packages/apps.nix` (Spotify) | off |
 | `dotfiles.apps.vesktop.enable` | `modules/system/packages/apps.nix` (Vesktop) | off |

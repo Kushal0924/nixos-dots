@@ -13,7 +13,6 @@
     file
     imagemagick
     loupe
-    nautilus
     pavucontrol
     poppler
     sushi

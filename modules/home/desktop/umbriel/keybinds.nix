@@ -28,7 +28,7 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
     };
 
     "Mod+E" = {
-      action = "spawn nautilus --new-window";
+      action = "spawn luciole";
       repeat = false;
     };
 

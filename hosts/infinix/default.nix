@@ -68,9 +68,6 @@
       mime = {
         enable = true;
       };
-      nautilus = {
-        enable = true;
-      };
       obsidian = {
         enable = true;
       };

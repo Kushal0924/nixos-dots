@@ -45,7 +45,7 @@ Modular NixOS + Home Manager configuration, migrated and reorganized from `~/Nix
 │   │   │   ├── apps.nix          gated GUI apps (foliate, krita, libreoffice, obsidian, spotify, vesktop)
 │   │   │   ├── cli.nix           fetch, wget
 │   │   │   ├── dev.nix           fd, gcc, git, lazygit, neovim, nh, nil, nixfmt, nodejs, opencode, ripgrep, statix, devenv
-│   │   │   ├── media.nix         file/image tools, nautilus + viewers, gvfs, pavucontrol
+│   │   │   ├── media.nix         file/image tools, luciole + viewers, gvfs, pavucontrol
 │   │   │   ├── nix-ld.nix        programs.nix-ld library list
 │   │   │   ├── terminal.nix      kitty
 │   │   │   └── themes.nix        adw-gtk3, icons, gsettings schemas, cursors
@@ -70,9 +70,9 @@ Modular NixOS + Home Manager configuration, migrated and reorganized from `~/Nix
 │       │   ├── fastfetch.nix
 │       │   ├── lazyvim.nix        LazyVim starter + Noctalia theme template
 │       │   │   └── starter/       upstream LazyVim/starter files, copied on first switch
+│       │   ├── luciole.nix       Luciole file manager + default file manager
 │       │   ├── microfetch.nix    user-profile microfetch package
 │       │   ├── mime.nix          MIME defaults (Celluloid/Loupe/Evince)
-│       │   ├── nautilus.nix      nautilus-python + open-in-kitty script
 │       │   └── vscode.nix        VS Code + extensions
 │       └── desktop/
 │           ├── default.nix
@@ -119,9 +119,9 @@ it asks for.
 | `dotfiles.apps.krita.enable` | `modules/system/packages/apps.nix` |
 | `dotfiles.apps.lazyvim.enable` | `modules/home/apps/lazyvim.nix` (LazyVim starter + Noctalia theme template) |
 | `dotfiles.apps.libreoffice.enable` | `modules/system/packages/apps.nix` |
+| `dotfiles.apps.luciole.enable` | `modules/home/apps/luciole.nix` (default `inode/directory` handler) |
 | `dotfiles.apps.microfetch.enable` | `modules/home/apps/microfetch.nix` |
 | `dotfiles.apps.mime.enable` | `modules/home/apps/mime.nix` (Celluloid/Loupe/Evince/Foliate defaults) |
-| `dotfiles.apps.nautilus.enable` | `modules/home/apps/nautilus.nix` |
 | `dotfiles.apps.obsidian.enable` | `modules/system/packages/apps.nix` |
 | `dotfiles.apps.spotify.enable` | `modules/system/packages/apps.nix` |
 | `dotfiles.apps.vesktop.enable` | `modules/system/packages/apps.nix` |
@@ -245,9 +245,9 @@ also need the LLVM module helper described in the upstream README.
 | `apps/bonfire.nix` | `programs.bonfire` (`apps.bonfire`): serves a WebGL new-tab page on `127.0.0.1:8420` and registers its `bonfire.css` template with Noctalia, so the page follows the wallpaper palette. |
 | `apps/fastfetch.nix` | `programs.fastfetch.enable` (`apps.fastfetch`). |
 | `apps/lazyvim.nix` | Copies the vendored upstream LazyVim starter into a mutable `~/.config/nvim` on first switch, seeds `lazyvim.json`, and registers Noctalia's `lazyvim` template so `colors/noctalia.lua` follows the wallpaper palette (`apps.lazyvim`, plus `desktop` for the theme hook). |
+| `apps/luciole.nix` | `programs.luciole` plus `inode/directory` → Luciole (`apps.luciole`). |
 | `apps/microfetch.nix` | `pkgs.microfetch` in the user profile (`apps.microfetch`); no Home Manager module exists. |
 | `apps/mime.nix` | MIME defaults for Celluloid/Loupe/Evince (`apps.mime`). |
-| `apps/nautilus.nix` | nautilus-python and the `open-in-kitty` script (`apps.nautilus`). |
 | `apps/vscode.nix` | VS Code with vscodevim + markdown-all-in-one (`apps.vscode`). |
 | `desktop/noctalia.nix` | Noctalia shell settings: wallpaper enabled, the bar is translucent (`background_opacity = 0.5`) with compositor blur, and panels use the `glass` transparency mode. Every `desktop/*` module is behind `dotfiles.desktop`. |
 | `desktop/misc.nix` | `xdg-terminal-exec` default terminal = `kitty.desktop` and dconf `button-layout = ":"` (GNOME-style window controls on the left). |

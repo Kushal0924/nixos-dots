@@ -15,7 +15,6 @@
     ./luciole.nix
     ./microfetch.nix
     ./mime.nix
-    ./nautilus.nix
     ./vscode.nix
   ];
 }

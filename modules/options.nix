@@ -70,9 +70,6 @@ in
       mime = {
         enable = app "MIME type defaults";
       };
-      nautilus = {
-        enable = app "Nautilus";
-      };
       obsidian = {
         enable = app "Obsidian";
       };
