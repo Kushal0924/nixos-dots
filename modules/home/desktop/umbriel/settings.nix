@@ -41,6 +41,12 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
 
       title_bar = {
         mode = "forced";
+        buttons = [
+          "maximize"
+          "minimize"
+          "close"
+        ];
+        title_align = "center";
         button_position = "left";
         button_corner_radius = 0;
         font = "JetBrainsMono NF 10";

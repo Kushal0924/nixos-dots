@@ -16,7 +16,7 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
       # the live content behind each window instead of the cached wallpaper.
       {
         blur = true;
-        opacity = 0.85;
+        opacity = 1.00;
         blur_optimized = false;
       }
 
