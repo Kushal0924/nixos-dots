@@ -17,7 +17,7 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
 
     output."eDP-1" = {
       mode = "1920x1080@60";
-      scale = 1.25;
+      scale = 1.15;
       workspace_axis = "horizontal";
       workspaces = [
         "一"
