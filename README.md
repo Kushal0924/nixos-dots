@@ -95,7 +95,7 @@ Modular NixOS + Home Manager configuration, migrated and reorganized from `~/Nix
 
 | File | Purpose |
 | --- | --- |
-| `flake.nix` | Declares inputs (nixpkgs-unstable, home-manager, treefmt-nix, umbriel, noctalia, noctalia-greeter, helium, millennium, bonfire, community-templates, nix-cachyos-kernel), a `nixosConfigurations.<host>` for every directory in `hosts/`, the treefmt-based `formatter`, a `checks.lint` derivation, and a dev shell with deadnix/nixfmt/statix. Each host also gets `modules/options.nix` and `inputs` as special args. |
+| `flake.nix` | Declares inputs (nixpkgs-unstable, home-manager, treefmt-nix, umbriel, noctalia, noctalia-greeter, helium, bonfire, community-templates, nix-cachyos-kernel), a `nixosConfigurations.<host>` for every directory in `hosts/`, the treefmt-based `formatter`, a `checks.lint` derivation, and a dev shell with deadnix/nixfmt/statix. Each host also gets `modules/options.nix` and `inputs` as special args. |
 | `flake.lock` | Exact input revisions. Regenerated automatically whenever inputs change. |
 | `statix.toml` | Excludes generated `hosts/*/hardware-configuration.nix` from linting. |
 

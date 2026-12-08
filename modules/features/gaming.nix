@@ -14,7 +14,6 @@
 
   config = lib.mkIf config.dotfiles.features.gaming.enable {
     nixpkgs.overlays = [
-      inputs.millennium.overlays.default
       inputs.nix-gaming-edge.overlays.proton-cachyos
     ];
 
@@ -25,7 +24,7 @@
     programs.steam = {
       enable = true;
       protontricks.enable = true;
-      package = pkgs.millennium-steam;
+      package = pkgs.steamWithMillennium;
       # Proton CachyOS as a selectable Steam compat tool.
       extraCompatPackages = [ pkgs.proton-cachyos ];
       remotePlay.openFirewall = true;
