@@ -41,9 +41,9 @@ lib.mkIf osConfig.dotfiles.apps.mime.enable {
       "image/vnd.djvu" = [ "org.gnome.Evince.desktop" ];
 
       # Web
-      "text/html" = [ "helium.desktop" ];
-      "x-scheme-handler/http" = [ "helium.desktop" ];
-      "x-scheme-handler/https" = [ "helium.desktop" ];
+      "text/html" = [ "zen-beta.desktop" ];
+      "x-scheme-handler/http" = [ "zen-beta.desktop" ];
+      "x-scheme-handler/https" = [ "zen-beta.desktop" ];
     };
   };
 }

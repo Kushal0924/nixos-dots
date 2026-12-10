@@ -13,6 +13,7 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
 
     include.optional.files = [
       "noctalia.toml"
+      "noctalia-shaders.toml"
     ];
 
     output."eDP-1" = {

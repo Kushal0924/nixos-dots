@@ -69,9 +69,26 @@
       protonup-qt
       wineWow64Packages.staging
       winetricks
-      melonds
-      mgba
       antimicrox
+
+      # Emulation (RetroArch with mGBA, melonDS, and Citra 3DS cores)
+      (retroarch.withCores (
+        cores: with cores; [
+          mgba
+          # The melonDS libretro core is built with an executable stack, which
+          # glibc >= 2.41 refuses to dlopen ("cannot enable executable stack").
+          # The core only needs an executable heap for its JIT, not the stack,
+          # so clear the flag after the regular fixup.
+          (melonds.overrideAttrs (prev: {
+            nativeBuildInputs = prev.nativeBuildInputs ++ [ patchelfUnstable ];
+            postFixup = (prev.postFixup or "") + ''
+              ${patchelfUnstable}/bin/patchelf --clear-execstack \
+                $out/lib/retroarch/cores/melonds_libretro.so
+            '';
+          }))
+          citra
+        ]
+      ))
 
       # Performance & HUD Tools
       gamescope

@@ -254,7 +254,7 @@ asks for.
 | Switch | Gates | Default |
 | --- | --- | --- |
 | `dotfiles.desktop.enable` | `modules/system/desktop.nix` and everything in `modules/home/desktop` (Umbriel, Noctalia, greeter, pipewire, terminal, theme) | off |
-| `dotfiles.features.browser.enable` | `modules/features/browser.nix` (Helium) | off |
+| `dotfiles.features.browser.enable` | `modules/features/browser.nix` (Zen Browser) | off |
 | `dotfiles.features.gaming.enable` | `modules/features/gaming.nix` (Millennium Steam, GameMode, 32-bit graphics, xpadneo) | off |
 | `dotfiles.features.python.enable` | `modules/features/python.nix` (python3 + numpy/onnxruntime/pillow, `uv`) | off |
 | `dotfiles.features.virtualization.enable` | `modules/features/virtualization.nix` (libvirt, QEMU/KVM, SPICE, virt-manager, `kvm`/`libvirtd` groups) | off |
@@ -271,7 +271,6 @@ asks for.
 | `dotfiles.apps.spotify.enable` | `modules/system/packages/apps.nix` (Spotify) | off |
 | `dotfiles.apps.vesktop.enable` | `modules/system/packages/apps.nix` (Vesktop) | off |
 | `dotfiles.apps.vscode.enable` | `modules/home/apps/vscode.nix` | off |
-| `dotfiles.apps.zapfast.enable` | `modules/system/packages/apps.nix` (WhatsApp via ZapFast) | off |
 
 Opting **out** is the same edit: delete the `enable = true;` line (or set it to
 `false`). Nothing else in the tree references the module, so the packages,

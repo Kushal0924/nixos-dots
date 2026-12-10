@@ -74,10 +74,7 @@
       vesktop = {
         enable = true;
       };
-      vscode = {
-        enable = true;
-      };
-      zapfast = {
+      zed = {
         enable = true;
       };
     };

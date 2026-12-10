@@ -54,7 +54,7 @@ Modular NixOS + Home Manager configuration, migrated and reorganized from `~/Nix
 │   │
 │   ├── features/                 opt-in capability bundles, one switch each
 │   │   ├── default.nix           aggregator
-│   │   ├── browser.nix           Helium (system-wide browser)
+│   │   ├── browser.nix           Zen Browser (system-wide browser)
 │   │   ├── gaming.nix            Millennium Steam, GameMode, graphics, controllers
 │   │   ├── jupyter.nix           jupyter + pandas/matplotlib/seaborn/scipy/sklearn/statsmodels
 │   │   ├── python.nix            python3 with numpy/onnxruntime/pillow/... and uv
@@ -95,7 +95,7 @@ Modular NixOS + Home Manager configuration, migrated and reorganized from `~/Nix
 
 | File | Purpose |
 | --- | --- |
-| `flake.nix` | Declares inputs (nixpkgs-unstable, home-manager, treefmt-nix, umbriel, noctalia, noctalia-greeter, helium, bonfire, community-templates, nix-cachyos-kernel), a `nixosConfigurations.<host>` for every directory in `hosts/`, the treefmt-based `formatter`, a `checks.lint` derivation, and a dev shell with deadnix/nixfmt/statix. Each host also gets `modules/options.nix` and `inputs` as special args. |
+| `flake.nix` | Declares inputs (nixpkgs-unstable, home-manager, treefmt-nix, umbriel, noctalia, noctalia-greeter, bonfire, community-templates, nix-cachyos-kernel), a `nixosConfigurations.<host>` for every directory in `hosts/`, the treefmt-based `formatter`, a `checks.lint` derivation, and a dev shell with deadnix/nixfmt/statix. Each host also gets `modules/options.nix` and `inputs` as special args. |
 | `flake.lock` | Exact input revisions. Regenerated automatically whenever inputs change. |
 | `statix.toml` | Excludes generated `hosts/*/hardware-configuration.nix` from linting. |
 
@@ -126,7 +126,6 @@ it asks for.
 | `dotfiles.apps.spotify.enable` | `modules/system/packages/apps.nix` |
 | `dotfiles.apps.vesktop.enable` | `modules/system/packages/apps.nix` |
 | `dotfiles.apps.vscode.enable` | `modules/home/apps/vscode.nix` |
-| `dotfiles.apps.zapfast.enable` | `modules/system/packages/apps.nix` |
 
 NixOS modules read them from `config.dotfiles.…`; Home Manager modules read
 them from `osConfig.dotfiles.…`, which is how a NixOS option reaches the
@@ -221,14 +220,14 @@ also need the LLVM module helper described in the upstream README.
 | `services.nix` | NetworkManager, redistributable firmware, Bluetooth, power-profiles-daemon/upower/`HandlePowerKey = "ignore"`, and `security.polkit` plus the `polkit-gnome-authentication-agent-1` user unit. |
 | `users.nix` | Creates `${userName}` (normal user, fish shell, groups `wheel` + `networkmanager`, gets `tree`), and enables system-wide fish. Feature modules add their own groups (see `features/virtualization.nix`), so opting out never leaves a dangling group. |
 | `fonts.nix` | annotation-mono, JetBrains Mono Nerd Font, Departure Mono, Noto Color Emoji. |
-| `packages/*.nix` | `environment.systemPackages` grouped by purpose (see tree). `nix-ld.nix` also defines `programs.nix-ld` and its library list. `packages/apps.nix` holds the gated GUI apps (foliate, krita, libreoffice, obsidian, spotify, vesktop, WhatsApp via ZapFast). |
+| `packages/*.nix` | `environment.systemPackages` grouped by purpose (see tree). `nix-ld.nix` also defines `programs.nix-ld` and its library list. `packages/apps.nix` holds the gated GUI apps (foliate, krita, libreoffice, obsidian, spotify, vesktop). |
 
 ### `modules/features` — opt-in capabilities
 
 | File | Switch | Purpose |
 | --- | --- | --- |
 | `default.nix` | — | Aggregator imported by the host. |
-| `browser.nix` | `features.browser` | Installs Helium from the `helium` flake input. |
+| `browser.nix` | `features.browser` | Installs Zen Browser (community flake, `zen-browser-flake`); `zen-beta` is the binary, desktop entry and `$BROWSER`. |
 | `gaming.nix` | `features.gaming` | Millennium overlay + Steam (remote play, dedicated server, LAN transfers firewall), GameMode with notifications, 32-bit graphics, `vm.max_map_count` sysctl, launchers/HUD tools, `hardware.xpadneo`. |
 | `jupyter.nix` | `features.jupyter` | A second `python3.withPackages` holding `jupyter`, `ipykernel` and the analysis stack (pandas, matplotlib, seaborn, scipy, scikit-learn, statsmodels). Kept out of `python.nix` so hosts that only script never build it; `ipykernel` is what makes the notebook kernel import the same stack as the server. |
 | `python.nix` | `features.python` | `python3.withPackages` (numpy, onnxruntime, pillow, pip, setuptools, wheel) and `uv`. |

@@ -79,11 +79,8 @@ in
       vesktop = {
         enable = app "Vesktop";
       };
-      vscode = {
-        enable = app "VS Code";
-      };
-      zapfast = {
-        enable = app "WhatsApp (ZapFast)";
+      zed = {
+        enable = app "Zed Editor";
       };
     };
 

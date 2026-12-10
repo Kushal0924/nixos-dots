@@ -25,11 +25,6 @@
 
     luciole.url = "github:noctalia-dev/luciole/cachix";
 
-    helium = {
-      url = "github:AlvaroParker/helium-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     bonfire = {
       url = "github:honklam/bonfire";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -46,6 +41,17 @@
     # No nixpkgs.follows: its pinned nixpkgs is what the tokidoki cache builds
     # against, so following ours would compile proton-cachyos locally.
     nix-gaming-edge.url = "github:powerofthe69/nix-gaming-edge";
+
+    # Community packaging of Zen Browser (not in nixpkgs). nixpkgs and
+    # home-manager follow ours so the browser is evaluated against a single
+    # nixpkgs; the flake's own modules are unused, only its `packages`.
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
+    };
 
   };
 

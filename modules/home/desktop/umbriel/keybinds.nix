@@ -23,7 +23,7 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
     };
 
     "Mod+B" = {
-      action = "spawn helium";
+      action = "spawn zen-beta";
       repeat = false;
     };
 

@@ -12,7 +12,7 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
     };
   };
 
-  home.sessionVariables.BROWSER = "helium";
+  home.sessionVariables.BROWSER = "zen-beta";
 
   xdg.terminal-exec = {
     enable = true;
