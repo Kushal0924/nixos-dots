@@ -28,18 +28,27 @@
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/93a12446-f9dc-40af-97de-3a6e0b502c3f";
     fsType = "btrfs";
+    options = [ "noatime" ];
   };
 
   fileSystems."/home" = {
     device = "/dev/disk/by-uuid/93a12446-f9dc-40af-97de-3a6e0b502c3f";
     fsType = "btrfs";
-    options = [ "subvol=home" ];
+    options = [
+      "subvol=home"
+      "noatime"
+      "compress=zstd:1"
+    ];
   };
 
   fileSystems."/nix" = {
     device = "/dev/disk/by-uuid/93a12446-f9dc-40af-97de-3a6e0b502c3f";
     fsType = "btrfs";
-    options = [ "subvol=nix" ];
+    options = [
+      "subvol=nix"
+      "noatime"
+      "compress=zstd:1"
+    ];
   };
 
   fileSystems."/boot" = {

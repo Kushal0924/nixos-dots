@@ -14,7 +14,12 @@
   # CachyOS patches and tunings on the latest kernel.
   boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
 
+  # No legacy serial ports: probing ttyS0-3 delays boot by ~3 seconds.
+  boot.kernelParams = [ "8250.nr_uarts=0" ];
+
   boot.loader = {
+    timeout = 1;
+
     efi = {
       canTouchEfiVariables = true;
       efiSysMountPoint = "/boot";

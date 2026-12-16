@@ -60,7 +60,7 @@
     # Kernel tuning for performance
     boot.kernel.sysctl = {
       # Increase memory map count for modern memory-heavy games (e.g., Starfield, Hogwarts Legacy)
-      "vm.max_map_count" = 2147483642;
+      "vm.max_map_count" = 1048576;
     };
 
     environment.systemPackages = with pkgs; [

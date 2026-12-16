@@ -10,14 +10,15 @@
 lib.mkIf osConfig.dotfiles.desktop.enable {
   programs.umbriel.settings = {
     window_rule = [
-      # Backdrop blur behind every window. The opacity makes windows slightly
-      # translucent so the blur is actually visible; without it an opaque app
-      # covers the blurred backdrop completely. `blur_optimized = false` blurs
-      # the live content behind each window instead of the cached wallpaper.
+      # Backdrop blur behind every window. `blur_optimized = true` reuses the
+      # cached wallpaper blur instead of live-sampling the content behind each
+      # window, which is much cheaper on the iGPU. Windows are opaque at
+      # opacity 1.00, so the blur only shows through apps that draw their own
+      # transparency.
       {
         blur = true;
         opacity = 1.00;
-        blur_optimized = false;
+        blur_optimized = true;
       }
 
       # Floating Noctalia settings window.
@@ -34,12 +35,13 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
     layer_rule = [
       # Noctalia's panels blur the live content behind them: `blur_optimized =
       # false` is the umbriel form of niri's `xray false`, and
-      # `blur_ignore_alpha` keeps fully transparent pixels unblurred.
+      # `blur_ignore_alpha` keeps fully transparent pixels unblurred. Popups
+      # stay unblurred to avoid extra live backdrop sampling.
       {
         match.namespace = ''^noctalia-(bar-[^"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^"]*)$'';
         blur = true;
         blur_ignore_alpha = 0.5;
-        blur_popups = true;
+        blur_popups = false;
         blur_optimized = false;
       }
 

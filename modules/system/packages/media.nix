@@ -12,6 +12,8 @@
     ffmpegthumbnailer
     file
     imagemagick
+    intel-gpu-tools
+    libva-utils
     loupe
     pavucontrol
     poppler

@@ -27,6 +27,7 @@ in
 {
   fonts.packages = with pkgs; [
     annotation-mono
+    google-fonts
     pirata-one
     nerd-fonts.departure-mono
     nerd-fonts.jetbrains-mono

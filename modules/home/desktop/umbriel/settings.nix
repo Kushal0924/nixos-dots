@@ -29,6 +29,10 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
       ];
     };
 
+    # TV on the HDMI port. Only the scale is pinned; the mode stays on the
+    # display's preferred one.
+    output."HDMI-A-1".scale = 1.0;
+
     appearance = {
       prefer_no_csd = true;
 
@@ -56,9 +60,9 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
       blur = {
         enabled = true;
         optimized = true;
-        passes = 3;
+        passes = 1;
         radius = 5;
-        noise = 0.03;
+        noise = 0.0;
         brightness = 0.9;
         contrast = 0.9;
         saturation = 1.1;

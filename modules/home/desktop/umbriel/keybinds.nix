@@ -131,6 +131,16 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
     "Mod+Shift+Ctrl+Up" = "column-move-to-output-up";
     "Mod+Shift+Ctrl+Down" = "column-move-to-output-down";
 
+    # Multi-monitor. Directional focus and column moves are above; these add
+    # output cycling, moving a single window or a whole workspace to another
+    # output, and taking the HDMI TV in and out of the desktop.
+    "Mod+Shift+O" = "output-focus-next";
+    "Mod+Alt+Left" = "window-move-to-output-previous";
+    "Mod+Alt+Right" = "window-move-to-output-next";
+    "Mod+Ctrl+Alt+Left" = "workspace-move-to-output-previous";
+    "Mod+Ctrl+Alt+Right" = "workspace-move-to-output-next";
+    "Mod+Alt+T" = "output-toggle HDMI-A-1";
+
     "Mod+Shift+V" = {
       action = "window-focus-switch-floating";
       repeat = false;
