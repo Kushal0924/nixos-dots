@@ -25,4 +25,7 @@
       zlib
     ];
   };
+
+  # Run AppImages directly via a binfmt handler (uses appimage-run).
+  programs.appimage.enable = true;
 }

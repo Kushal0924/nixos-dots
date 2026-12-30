@@ -12,7 +12,7 @@ let
 in
 {
   environment.systemPackages =
-    lib.optional apps.foliate.enable pkgs.foliate
+    lib.optional apps.readest.enable pkgs.readest
     ++ lib.optional apps.krita.enable pkgs.krita
     ++ lib.optional apps.libreoffice.enable pkgs.libreoffice
     ++ lib.optional apps.obsidian.enable pkgs.obsidian

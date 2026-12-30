@@ -11,17 +11,24 @@ _: {
     # Noctalia's cachix binary cache. The noctalia and luciole inputs pin the
     # cachix branch and do not follow nixpkgs, so builds can hit this cache.
     # The lantian cache serves the CachyOS kernels from nix-cachyos-kernel;
-    # tokidoki serves proton-cachyos from nix-gaming-edge.
+    # freesmlauncher serves the FreesmLauncher (Prism Launcher fork) packages.
+    # The tokidoki cache for nix-gaming-edge is deliberately omitted: it
+    # serves proton-cachyos too slowly and truncates the stream, causing
+    # switch failures; the package builds cheaply from its GitHub source.
     extra-substituters = [
       "https://noctalia.cachix.org"
       "https://cache.lantian.pub/lantian"
-      "https://nix-cache.tokidoki.dev/tokidoki"
+      "https://freesmlauncher.cachix.org"
     ];
     extra-trusted-public-keys = [
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
-      "tokidoki:MD4VWt3kK8Fmz3jkiGoNRJIW31/QAm7l1Dcgz2Xa4hk="
+      "freesmlauncher.cachix.org-1:Jcp5Q9wiLL+EDv8Mh7c6L9xGk+lXr7/otpKxMOuBuDs="
     ];
+
+    # If a substituter fails mid-download, fall back to building locally
+    # instead of aborting the whole switch.
+    fallback = true;
   };
 
   # Steam, VS Code, ...

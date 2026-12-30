@@ -30,6 +30,23 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    startpage = {
+      url = "github:Kushal0924/startpage";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Noctalia user templates. Each flake's default package bundles the
+    # template input, post-hook and helper scripts as a read-only store path.
+    noctalia-readest-theme = {
+      url = "github:Kushal0924/noctalia-readest-theme";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    noctalia-webapp-theme = {
+      url = "github:Kushal0924/noctalia-webapp-theme";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Not a flake: provides Noctalia's lazyvim theme template files.
     community-templates = {
       url = "github:noctalia-dev/community-templates";
@@ -42,9 +59,8 @@
     # against, so following ours would compile proton-cachyos locally.
     nix-gaming-edge.url = "github:powerofthe69/nix-gaming-edge";
 
-    # Community packaging of Zen Browser (not in nixpkgs). nixpkgs and
-    # home-manager follow ours so the browser is evaluated against a single
-    # nixpkgs; the flake's own modules are unused, only its `packages`.
+    freesm.url = "github:FreesmTeam/FreesmLauncher";
+
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs = {

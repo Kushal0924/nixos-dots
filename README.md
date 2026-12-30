@@ -42,9 +42,9 @@ Modular NixOS + Home Manager configuration, migrated and reorganized from `~/Nix
 │   │   ├── nix.nix               flakes features, allowUnfree, direnv
 │   │   ├── packages/             environment.systemPackages, split by role
 │   │   │   ├── default.nix
-│   │   │   ├── apps.nix          gated GUI apps (foliate, krita, libreoffice, obsidian, spotify, vesktop)
+│   │   │   ├── apps.nix          gated GUI apps (readest, krita, libreoffice, obsidian, spotify, vesktop)
 │   │   │   ├── cli.nix           fetch, wget
-│   │   │   ├── dev.nix           fd, gcc, git, lazygit, neovim, nh, nil, nixfmt, nodejs, opencode, ripgrep, statix, devenv
+│   │   │   ├── dev.nix           fd, gcc, git, lazygit, neovim, nh, nil, nixd, nixfmt, nodejs, opencode, ripgrep, statix
 │   │   │   ├── media.nix         file/image tools, luciole + viewers, gvfs, pavucontrol
 │   │   │   ├── nix-ld.nix        programs.nix-ld library list
 │   │   │   ├── terminal.nix      kitty
@@ -55,7 +55,7 @@ Modular NixOS + Home Manager configuration, migrated and reorganized from `~/Nix
 │   ├── features/                 opt-in capability bundles, one switch each
 │   │   ├── default.nix           aggregator
 │   │   ├── browser.nix           Zen Browser (system-wide browser)
-│   │   ├── gaming.nix            Millennium Steam, GameMode, graphics, controllers
+│   │   ├── gaming.nix            Steam (Millennium), GameMode, FreesmLauncher, graphics, controllers
 │   │   ├── jupyter.nix           jupyter + pandas/matplotlib/seaborn/scipy/sklearn/statsmodels
 │   │   ├── python.nix            python3 with numpy/onnxruntime/pillow/... and uv
 │   │   └── virtualization.nix    libvirt/QEMU + SPICE (Windows guest)
@@ -63,17 +63,18 @@ Modular NixOS + Home Manager configuration, migrated and reorganized from `~/Nix
 │   └── home/                     Home Manager (per user)
 │       ├── default.nix           entry point: identity, session path, stateVersion, HM imports
 │       ├── packages.nix          user-profile packages (ani-cli, awww, btop, fnm, grc, pokeget-rs)
-│       ├── shell.nix             fish config, fnm, grc plugin
+│       ├── shell.nix             zsh + antidote plugins, starship, fnm, grc
 │       ├── apps/
 │       │   ├── default.nix
 │       │   ├── bonfire.nix        Bonfire new-tab page (local server + Noctalia palette)
+│       │   ├── startpage.nix      Startpage new-tab page (local server + Noctalia palette)
 │       │   ├── fastfetch.nix
 │       │   ├── lazyvim.nix        LazyVim starter + Noctalia theme template
 │       │   │   └── starter/       upstream LazyVim/starter files, copied on first switch
 │       │   ├── luciole.nix       Luciole file manager + default file manager
 │       │   ├── microfetch.nix    user-profile microfetch package
-│       │   ├── mime.nix          MIME defaults (Celluloid/Loupe/Evince)
-│       │   └── vscode.nix        VS Code + extensions
+│       │   ├── mime.nix          MIME defaults (Celluloid/Loupe/Evince/Readest)
+│       │   └── zed.nix           Zed editor (immutable settings, Nix/nixd, built-in Python, OpenCode ACP)
 │       └── desktop/
 │           ├── default.nix
 │           ├── noctalia.nix      Noctalia shell: theme, wallpaper
@@ -95,7 +96,7 @@ Modular NixOS + Home Manager configuration, migrated and reorganized from `~/Nix
 
 | File | Purpose |
 | --- | --- |
-| `flake.nix` | Declares inputs (nixpkgs-unstable, home-manager, treefmt-nix, umbriel, noctalia, noctalia-greeter, bonfire, community-templates, nix-cachyos-kernel), a `nixosConfigurations.<host>` for every directory in `hosts/`, the treefmt-based `formatter`, a `checks.lint` derivation, and a dev shell with deadnix/nixfmt/statix. Each host also gets `modules/options.nix` and `inputs` as special args. |
+| `flake.nix` | Declares inputs (nixpkgs-unstable, home-manager, treefmt-nix, noctalia, umbriel, noctalia-greeter, luciole, bonfire, startpage, noctalia-readest-theme, noctalia-webapp-theme, community-templates, nix-cachyos-kernel, nix-gaming-edge, freesm, zen-browser), a `nixosConfigurations.<host>` for every directory in `hosts/`, the treefmt-based `formatter`, a `checks.lint` derivation, and a dev shell with deadnix/nixfmt/statix. Each host also gets `modules/options.nix` and `inputs` as special args. |
 | `flake.lock` | Exact input revisions. Regenerated automatically whenever inputs change. |
 | `statix.toml` | Excludes generated `hosts/*/hardware-configuration.nix` from linting. |
 
@@ -114,18 +115,18 @@ it asks for.
 | `dotfiles.features.python.enable` | `modules/features/python.nix` |
 | `dotfiles.features.virtualization.enable` | `modules/features/virtualization.nix` |
 | `dotfiles.apps.bonfire.enable` | `modules/home/apps/bonfire.nix` |
+| `dotfiles.apps.startpage.enable` | `modules/home/apps/startpage.nix` |
 | `dotfiles.apps.fastfetch.enable` | `modules/home/apps/fastfetch.nix` |
-| `dotfiles.apps.foliate.enable` | `modules/system/packages/apps.nix` |
+| `dotfiles.apps.readest.enable` | `modules/system/packages/apps.nix` |
 | `dotfiles.apps.krita.enable` | `modules/system/packages/apps.nix` |
 | `dotfiles.apps.lazyvim.enable` | `modules/home/apps/lazyvim.nix` (LazyVim starter + Noctalia theme template) |
 | `dotfiles.apps.libreoffice.enable` | `modules/system/packages/apps.nix` |
 | `dotfiles.apps.luciole.enable` | `modules/home/apps/luciole.nix` (default `inode/directory` handler) |
 | `dotfiles.apps.microfetch.enable` | `modules/home/apps/microfetch.nix` |
-| `dotfiles.apps.mime.enable` | `modules/home/apps/mime.nix` (Celluloid/Loupe/Evince/Foliate defaults) |
+| `dotfiles.apps.mime.enable` | `modules/home/apps/mime.nix` (Celluloid/Loupe/Evince/Readest defaults) |
 | `dotfiles.apps.obsidian.enable` | `modules/system/packages/apps.nix` |
 | `dotfiles.apps.spotify.enable` | `modules/system/packages/apps.nix` |
 | `dotfiles.apps.vesktop.enable` | `modules/system/packages/apps.nix` |
-| `dotfiles.apps.vscode.enable` | `modules/home/apps/vscode.nix` |
 
 NixOS modules read them from `config.dotfiles.…`; Home Manager modules read
 them from `osConfig.dotfiles.…`, which is how a NixOS option reaches the
@@ -140,7 +141,8 @@ and only their settings are gated.
 | --- | --- |
 | `default.nix` | Host entry point. Sets `_module.args.userName`, hostname, timezone, the `dotfiles.*` opt-ins, and imports `./audio`, `./hardware-configuration.nix`, `modules/system`, `modules/features`. Add host-only settings here. |
 | `hardware-configuration.nix` | Generated file describing disks/GPUs/filesystems. Do not hand-edit. |
-| `audio/default.nix` | Machine-specific audio: builds the patched out-of-tree `snd-soc-sof_es8336` module (quirks now come from DMI), points PipeWire/WirePlumber at the patched UCM2 tree via `ALSA_CONFIG_UCM2`, and installs `sof-firmware`/`alsa-ucm-conf`/`alsa-utils`. |
+| `audio/default.nix` | Machine-specific audio: builds the patched out-of-tree `snd-soc-sof_es8336` module (quirks now come from DMI), points PipeWire/WirePlumber at the patched UCM2 tree via `ALSA_CONFIG_UCM2`, restores the declarative mixer snapshot on card add and after WirePlumber (re)starts, and installs `sof-firmware`/`alsa-ucm-conf`/`alsa-utils`. |
+| `audio/asound.state` | Declarative snapshot of the Infinix codec mixer settings, restored by `audio/default.nix`. Refresh with `alsactl -f hosts/infinix/audio/asound.state store 0` after changing them in alsamixer. |
 | `audio/es8336-fix.nix` | `stdenv.mkDerivation` that compiles `./patch` against `config.boot.kernelPackages` and installs `snd-soc-sof_es8336.ko` into the kernel's `extra/` directory. |
 | `audio/ucm.nix` | Overlays the ES8326 profile from android-generic's `alsa-ucm-conf` fork onto the stock `alsa-ucm-conf` tree, so the internal microphone is exposed instead of being skipped when ES8316-only controls are missing. |
 | `audio/patch/*` | The driver patch itself (`sof_es8336.c` adds a non-inverted headphone GPIO quirk, DMI entries for the Infinix models and an HDMI FE PCM count override), its headers, and a kbuild `Makefile`. |
@@ -220,7 +222,7 @@ also need the LLVM module helper described in the upstream README.
 | `services.nix` | NetworkManager, redistributable firmware, Bluetooth, power-profiles-daemon/upower/`HandlePowerKey = "ignore"`, and `security.polkit` plus the `polkit-gnome-authentication-agent-1` user unit. |
 | `users.nix` | Creates `${userName}` (normal user, fish shell, groups `wheel` + `networkmanager`, gets `tree`), and enables system-wide fish. Feature modules add their own groups (see `features/virtualization.nix`), so opting out never leaves a dangling group. |
 | `fonts.nix` | annotation-mono, JetBrains Mono Nerd Font, Departure Mono, Noto Color Emoji. |
-| `packages/*.nix` | `environment.systemPackages` grouped by purpose (see tree). `nix-ld.nix` also defines `programs.nix-ld` and its library list. `packages/apps.nix` holds the gated GUI apps (foliate, krita, libreoffice, obsidian, spotify, vesktop). |
+| `packages/*.nix` | `environment.systemPackages` grouped by purpose (see tree). `nix-ld.nix` also defines `programs.nix-ld` and its library list. `packages/apps.nix` holds the gated GUI apps (readest, krita, libreoffice, obsidian, spotify, vesktop). |
 
 ### `modules/features` — opt-in capabilities
 
@@ -228,7 +230,7 @@ also need the LLVM module helper described in the upstream README.
 | --- | --- | --- |
 | `default.nix` | — | Aggregator imported by the host. |
 | `browser.nix` | `features.browser` | Installs Zen Browser (community flake, `zen-browser-flake`); `zen-beta` is the binary, desktop entry and `$BROWSER`. |
-| `gaming.nix` | `features.gaming` | Millennium overlay + Steam (remote play, dedicated server, LAN transfers firewall), GameMode with notifications, 32-bit graphics, `vm.max_map_count` sysctl, launchers/HUD tools, `hardware.xpadneo`. |
+| `gaming.nix` | `features.gaming` | Millennium overlay + Steam (remote play, dedicated server, LAN transfers firewall), GameMode with notifications, FreesmLauncher (from the freesm flake), 32-bit graphics, `vm.max_map_count` sysctl, launchers/HUD tools, `hardware.xpadneo`. |
 | `jupyter.nix` | `features.jupyter` | A second `python3.withPackages` holding `jupyter`, `ipykernel` and the analysis stack (pandas, matplotlib, seaborn, scipy, scikit-learn, statsmodels). Kept out of `python.nix` so hosts that only script never build it; `ipykernel` is what makes the notebook kernel import the same stack as the server. |
 | `python.nix` | `features.python` | `python3.withPackages` (numpy, onnxruntime, pillow, pip, setuptools, wheel) and `uv`. |
 | `virtualization.nix` | `features.virtualization` | libvirtd + qemu_kvm + swtpm (Windows 11 TPM), SPICE USB redirection, `spice-vdagentd`, virt-manager/virt-viewer/virtio-win/win-spice, plus the `libvirtd` group and the user's `kvm`/`libvirtd` membership. |
@@ -243,14 +245,16 @@ also need the LLVM module helper described in the upstream README.
 | `shell.nix` | fish enabled, greeting disabled, `fnm env --use-on-cd`, grc plugin. |
 | `apps/default.nix` | Imports one file per opt-in app. |
 | `apps/bonfire.nix` | `programs.bonfire` (`apps.bonfire`): serves a WebGL new-tab page on `127.0.0.1:8420` and registers its `bonfire.css` template with Noctalia, so the page follows the wallpaper palette. |
+| `apps/startpage.nix` | `programs.startpage` (`apps.startpage`): serves the custom new-tab page on `127.0.0.1:8420` and registers its `startpage.css` template with Noctalia, so the page follows the wallpaper palette. |
 | `apps/fastfetch.nix` | `programs.fastfetch.enable` (`apps.fastfetch`). |
 | `apps/lazyvim.nix` | Copies the vendored upstream LazyVim starter into a mutable `~/.config/nvim` on first switch, seeds `lazyvim.json`, and registers Noctalia's `lazyvim` template so `colors/noctalia.lua` follows the wallpaper palette (`apps.lazyvim`, plus `desktop` for the theme hook). |
 | `apps/luciole.nix` | `programs.luciole` plus `inode/directory` → Luciole (`apps.luciole`). |
 | `apps/microfetch.nix` | `pkgs.microfetch` in the user profile (`apps.microfetch`); no Home Manager module exists. |
-| `apps/mime.nix` | MIME defaults for Celluloid/Loupe/Evince (`apps.mime`). |
-| `apps/vscode.nix` | VS Code with vscodevim + markdown-all-in-one (`apps.vscode`). |
-| `desktop/noctalia.nix` | Noctalia shell settings: wallpaper enabled, the bar is translucent (`background_opacity = 0.5`) with compositor blur, and panels use the `glass` transparency mode. Every `desktop/*` module is behind `dotfiles.desktop`. |
+| `apps/mime.nix` | MIME defaults for Celluloid/Loupe/Evince/Readest (`apps.mime`). |
+| `apps/zed.nix` | `programs.zed-editor` (`apps.zed`): all `settings.json` values declared in Nix with `mutableUserSettings = false`, the Nix extension pinned to `nixd`, built-in Python support, Vim mode with status-bar indicator, inline title-bar menus, and OpenCode configured as both an ACP agent and a native LLM provider. |
+| `desktop/noctalia.nix` | Full declarative Noctalia shell settings (bar, dock, widgets, lockscreen, idle, shell, theme, wallpaper, plugins and plugin settings) migrated from the Settings-to-Nix export: Matcha Latte custom palette, capsule bar groups, pinned apps, dark theme, host-specific lockscreen layouts. Plugins stay on Noctalia's default runtime sources rather than pinning the plugin repositories as flake inputs. The Readest and Web App Theme flakes are wired as `theme.templates.user.readest` and `theme.templates.user.noctalia-webapp-theme` using their store-packaged `theme.json` and `apply.sh`. A cloned Umbriel compositor template is wired as `theme.templates.user.umbriel-v2` (replacing the built-in `umbriel` entry) with focused title-bar backgrounds using the palette's `surface` role. Runtime edits in the GUI still land in `~/.local/state/noctalia/settings.toml` and override this config until that file is cleared. Every `desktop/*` module is behind `dotfiles.desktop`. |
 | `desktop/misc.nix` | `xdg-terminal-exec` default terminal = `kitty.desktop` and dconf `button-layout = ":"` (GNOME-style window controls on the left). |
+| `desktop/qt.nix` | `qtengine` platform theme reads Noctalia's `kcolorscheme` template output (`~/.local/share/color-schemes/noctalia.colors`) and applies Papirus icons, JetBrainsMono 11 and the Fusion style with that palette; env wiring is in `desktop/umbriel/settings.nix`. Krita's own theme override is set to `noctalia` in `kritarc` via activation. |
 | `desktop/umbriel/default.nix` | Umbriel submodules behind `dotfiles.desktop`, with `programs.umbriel.package` installed by the system module (flake input build — no source build, no extra cache). |
 | `desktop/umbriel/settings.nix` | `eDP-1` (1920x1080@60, scale 1.25), stacking layout (gaps 14, extents 0.33/0.67/0.95, centered focus), appearance (square corners, 3 px borders, no shadows/drag fade, blur on with 6 passes and radius 15), input (us layout, repeat, touchpad), cursor, environment variables, `include.optional` Noctalia template, cheatsheet off. |
 | `desktop/umbriel/keybinds.nix` | The full bind set: `Mod+Return`/`Mod+Space`/`Mod+S`/`Mod+Shift+W`/`Mod+Comma` drive Noctalia panels, media keys drive Noctalia volume/brightness (also while locked), focus/move/workspaces/extent binds use Umbriel's `window-*`/`workspace-*` actions with `repeat`/`cooldown_ms`. |
@@ -258,35 +262,43 @@ also need the LLVM module helper described in the upstream README.
 | `desktop/umbriel/animations.nix` | Umbriel curves: 150 ms windows-in (`ease_out_expo`) / windows-out (`ease_out_quad`), `spring:1,800` moves, `spring:1,1000` workspace switches, overview on the same springs. Border and unfocused-dim animations stay off. |
 | `desktop/umbriel/autostart.nix` | `general.autostart = [ "noctalia" ]`. |
 
-### Bonfire new tab
+### Startpage new tab
 
-With `dotfiles.apps.bonfire.enable`, the rebuild installs the `bonfire` flake
+With `dotfiles.apps.startpage.enable`, the rebuild installs the `startpage` flake
 input and starts a darkhttpd user service serving the page from
-`~/.local/share/bonfire` on `http://127.0.0.1:8420/`. Its `bonfire.css` template
-is registered under `programs.noctalia.settings.theme.templates.user.bonfire`,
-so each wallpaper change re-renders the palette into `colors.css` (already-open
-tabs pick it up within ~500 ms).
+`~/.local/share/startpage` on `http://127.0.0.1:8420/`. Its `startpage.css`
+template is registered under
+`programs.noctalia.settings.theme.templates.user.startpage`, so each wallpaper
+change re-renders the palette into `colors.css` (already-open tabs pick it up
+within ~500 ms).
 
 Point a new-tab override extension — [New Tab
 Override](https://addons.mozilla.org/en-US/firefox/addon/new-tab-override/) with
 *Custom URL* — at `http://127.0.0.1:8420/`, and enable *Set focus to the web
 page instead of the address bar*. The service is `systemctl --user status
-bonfire`; its port lives in `modules/home/apps/bonfire.nix`.
+startpage`; its port lives in `modules/home/apps/startpage.nix`.
+
+Bonfire's module is still available via `dotfiles.apps.bonfire.enable`, but it
+shares port 8420 and is disabled on `infinix` while Startpage is enabled.
 
 ### LazyVim
+
+See [`LAZYVIM.md`](LAZYVIM.md) for the full usage guide (workflow, keybindings,
+running code, troubleshooting). Module overview:
 
 With `dotfiles.apps.lazyvim.enable`, the first rebuild copies the vendored
 [LazyVim starter](https://github.com/LazyVim/starter) into `~/.config/nvim`
 (existing files are never overwritten) and seeds `lazyvim.json` with the
 `editor.snacks_picker` extra enabled, so the dashboard picker works without a
 standalone `fzf` binary. If you enable LazyVim's `lang.nix` extra via
-`:LazyExtras`, its `nil` language server, `nixfmt` formatter, and `statix`
-linter are already available from `modules/system/packages/dev.nix`; the vendored
-`lua/plugins/nix.lua` marks `nil_ls` as `mason = false` so Mason doesn't try to
-rebuild it from source with Cargo, and sets `nil.nix.flake.autoArchive = true`
-so opening a flake never prompts to fetch missing inputs. Run `nvim`
-once after the switch: lazy.nvim clones itself and installs the LazyVim plugins
-into `~/.local/share/nvim`, which needs network access the first time.
+`:LazyExtras`, it adds Nix treesitter support; `nixfmt` and `statix` are
+already available from `modules/system/packages/dev.nix`, and the vendored
+`lua/plugins/nix.lua` disables `nil_ls` and configures `nixd` with
+`mason = false` (so Mason doesn't try to install another Nix server) and
+`nixfmt` as the formatter. The same module also ships `nixd`, the server
+VS Code's Nix IDE looks up on `PATH`. Run `nvim` once after the switch:
+lazy.nvim clones itself and installs the LazyVim plugins into
+`~/.local/share/nvim`, which needs network access the first time.
 
 Noctalia's `lazyvim` community template is registered under
 `programs.noctalia.settings.theme.templates.user.lazyvim`. It writes the

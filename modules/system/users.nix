@@ -9,7 +9,7 @@
 {
   users.users.${userName} = {
     isNormalUser = true;
-    shell = pkgs.fish;
+    shell = pkgs.zsh;
     extraGroups = [
       "networkmanager"
       "wheel"
@@ -17,6 +17,12 @@
     packages = [ pkgs.tree ];
   };
 
-  # fish is the login shell for every user, root included.
-  programs.fish.enable = true;
+  # zsh is the login shell for every user, root included.
+  programs.zsh.enable = true;
+
+  # Home Manager's ~/.zshrc extends fpath (Antidote plugins) and runs compinit
+  # itself. The global compinit in /etc/zshrc runs earlier with a different
+  # fpath, so the two calls invalidate each other's completion dump and rebuild
+  # it on every shell. Keep only the Home Manager call.
+  programs.zsh.enableGlobalCompInit = false;
 }

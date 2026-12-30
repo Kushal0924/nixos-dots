@@ -6,5 +6,6 @@
     ./umbriel
     ./noctalia.nix
     ./misc.nix
+    ./qt.nix
   ];
 }

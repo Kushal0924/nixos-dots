@@ -46,17 +46,23 @@ in
       bonfire = {
         enable = app "Bonfire";
       };
+      startpage = {
+        enable = app "Startpage";
+      };
       fastfetch = {
         enable = app "fastfetch";
       };
-      foliate = {
-        enable = app "Foliate";
+      readest = {
+        enable = app "Readest";
       };
       krita = {
         enable = app "Krita";
       };
       lazyvim = {
         enable = app "LazyVim";
+      };
+      learnharness = {
+        enable = app "LearnHarness";
       };
       libreoffice = {
         enable = app "LibreOffice";

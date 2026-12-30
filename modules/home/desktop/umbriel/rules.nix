@@ -30,6 +30,26 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
           height = 400;
         };
       }
+
+      # Zen Browser opens at a fixed 910x620 logical pixel size.
+      {
+        match.app_id = "^zen-beta$";
+        default_floating = true;
+        default_floating_size_px = {
+          width = 910;
+          height = 620;
+        };
+      }
+
+      # Kitty opens at a fixed 1010x680 logical pixel size.
+      {
+        match.app_id = "^kitty$";
+        default_floating = true;
+        default_floating_size_px = {
+          width = 1010;
+          height = 680;
+        };
+      }
     ];
 
     layer_rule = [

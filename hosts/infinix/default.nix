@@ -42,18 +42,24 @@
 
     apps = {
       bonfire = {
+        enable = false;
+      };
+      startpage = {
         enable = true;
       };
       fastfetch = {
         enable = true;
       };
-      foliate = {
+      readest = {
         enable = true;
       };
       krita = {
         enable = true;
       };
       lazyvim = {
+        enable = true;
+      };
+      learnharness = {
         enable = true;
       };
       libreoffice = {

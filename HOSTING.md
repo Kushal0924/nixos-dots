@@ -72,9 +72,9 @@ imports = [
     │   ├── home-manager.nix      HM as a NixOS module, points at ../home
     │   ├── nix.nix               flakes features, allowUnfree, binary caches, direnv
     │   ├── packages/             environment.systemPackages
-    │   │   ├── apps.nix          gated GUI apps (foliate, krita, libreoffice, obsidian, spotify, vesktop)
+    │   │   ├── apps.nix          gated GUI apps (readest, krita, libreoffice, obsidian, spotify, vesktop)
     │   │   ├── cli.nix           fetch, wget
-    │   │   ├── dev.nix           fd, gcc, git, lazygit, neovim, nh, nil, nixfmt, nodejs, opencode, ripgrep, statix, devenv
+    │   │   ├── dev.nix           fd, gcc, git, lazygit, neovim, nh, nil, nixd, nixfmt, nodejs, opencode, ripgrep, statix
     │   │   ├── media.nix         file/image tools, luciole, viewers, gvfs, pavucontrol
     │   │   ├── nix-ld.nix        programs.nix-ld
     │   │   ├── terminal.nix      kitty
@@ -88,7 +88,7 @@ imports = [
         ├── default.nix           identity, session path, stateVersion, HM imports
         ├── packages.nix          ani-cli, awww, btop, fnm, grc, pokeget-rs
         ├── shell.nix             fish, fnm, grc
-        ├── apps/                 bonfire, fastfetch, lazyvim, luciole, microfetch, mime, vscode
+        ├── apps/                 bonfire, fastfetch, lazyvim, luciole, microfetch, mime, startpage
         └── desktop/
             ├── noctalia.nix      session shell: theme, wallpaper
             ├── misc.nix          xdg-terminal-exec default (kitty), dconf window-buttons
@@ -118,8 +118,8 @@ sudo nh os switch ~/.dotfiles#infinix # nh can also elevate itself; both work
 
 Make it permanent by exporting a default in `modules/home/shell.nix`:
 
-```fish
-set -gx NH_OS_FLAKE "$HOME/.dotfiles#infinix"
+```zsh
+export NH_OS_FLAKE="$HOME/.dotfiles#infinix"
 ```
 
 …after which plain `nh os switch` does the right thing.
@@ -219,7 +219,7 @@ only switch between host entries that describe the machine you are on.
      dotfiles = {
        desktop.enable = true; # omit for a headless box
        features.gaming.enable = true;
-       apps.vscode.enable = true;
+       apps.lazyvim.enable = true;
        # everything else stays off
      };
    }
@@ -255,22 +255,22 @@ asks for.
 | --- | --- | --- |
 | `dotfiles.desktop.enable` | `modules/system/desktop.nix` and everything in `modules/home/desktop` (Umbriel, Noctalia, greeter, pipewire, terminal, theme) | off |
 | `dotfiles.features.browser.enable` | `modules/features/browser.nix` (Zen Browser) | off |
-| `dotfiles.features.gaming.enable` | `modules/features/gaming.nix` (Millennium Steam, GameMode, 32-bit graphics, xpadneo) | off |
+| `dotfiles.features.gaming.enable` | `modules/features/gaming.nix` (Millennium Steam, GameMode, FreesmLauncher, 32-bit graphics, xpadneo) | off |
 | `dotfiles.features.python.enable` | `modules/features/python.nix` (python3 + numpy/onnxruntime/pillow, `uv`) | off |
 | `dotfiles.features.virtualization.enable` | `modules/features/virtualization.nix` (libvirt, QEMU/KVM, SPICE, virt-manager, `kvm`/`libvirtd` groups) | off |
 | `dotfiles.apps.bonfire.enable` | `modules/home/apps/bonfire.nix` (Bonfire new-tab page on `127.0.0.1:8420`) | off |
+| `dotfiles.apps.startpage.enable` | `modules/home/apps/startpage.nix` (Startpage new-tab page on `127.0.0.1:8420`) | off |
 | `dotfiles.apps.fastfetch.enable` | `modules/home/apps/fastfetch.nix` | off |
-| `dotfiles.apps.foliate.enable` | `modules/system/packages/apps.nix` (Foliate) | off |
+| `dotfiles.apps.readest.enable` | `modules/system/packages/apps.nix` (Readest) | off |
 | `dotfiles.apps.krita.enable` | `modules/system/packages/apps.nix` (Krita) | off |
 | `dotfiles.apps.lazyvim.enable` | `modules/home/apps/lazyvim.nix` (upstream LazyVim starter + Noctalia theme template) | off |
 | `dotfiles.apps.libreoffice.enable` | `modules/system/packages/apps.nix` (LibreOffice) | off |
 | `dotfiles.apps.luciole.enable` | `modules/home/apps/luciole.nix` (Luciole + default `inode/directory` handler) | off |
 | `dotfiles.apps.microfetch.enable` | `modules/home/apps/microfetch.nix` (microfetch in the user profile) | off |
-| `dotfiles.apps.mime.enable` | `modules/home/apps/mime.nix` (Celluloid/Loupe/Evince/Foliate defaults) | off |
+| `dotfiles.apps.mime.enable` | `modules/home/apps/mime.nix` (Celluloid/Loupe/Evince/Readest defaults) | off |
 | `dotfiles.apps.obsidian.enable` | `modules/system/packages/apps.nix` (Obsidian) | off |
 | `dotfiles.apps.spotify.enable` | `modules/system/packages/apps.nix` (Spotify) | off |
 | `dotfiles.apps.vesktop.enable` | `modules/system/packages/apps.nix` (Vesktop) | off |
-| `dotfiles.apps.vscode.enable` | `modules/home/apps/vscode.nix` | off |
 
 Opting **out** is the same edit: delete the `enable = true;` line (or set it to
 `false`). Nothing else in the tree references the module, so the packages,
@@ -289,7 +289,7 @@ dotfiles = {
     virtualization = { enable = true; };
   };
   apps = {
-    vscode = { enable = true; };
+    lazyvim = { enable = true; };
     # every other app stays off
   };
 };
@@ -320,8 +320,8 @@ sudo nh os switch ~/.dotfiles#infinix
 
   ```nix
   { lib, osConfig, ... }:
-  lib.mkIf osConfig.dotfiles.apps.vscode.enable {
-    programs.vscode.enable = true;
+  lib.mkIf osConfig.dotfiles.apps.luciole.enable {
+    programs.luciole.enable = true;
   }
   ```
 

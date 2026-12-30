@@ -83,7 +83,12 @@ lib.mkIf config.dotfiles.desktop.enable {
   services.gnome.gnome-keyring.enable = true;
 
   # Umbriel starts the real Xwayland for X11 applications.
+  # Screen recording support for Noctalia's screen_recorder plugin:
+  # gpu-screen-recorder handles capture, slurp picks regions. ScreenCast itself
+  # comes from the xdg-desktop-portal-umbriel backend wired up above.
   environment.systemPackages = [
     pkgs.xwayland
+    pkgs.gpu-screen-recorder
+    pkgs.slurp
   ];
 }

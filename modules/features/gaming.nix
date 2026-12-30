@@ -1,4 +1,4 @@
-# Steam (Millennium build), GameMode, and the driver support games need.
+# Steam (Millennium build), GameMode, FreesmLauncher, and the driver support games need.
 {
   config,
   inputs,
@@ -57,6 +57,10 @@
       enable32Bit = true;
     };
 
+    # FreesmLauncher (Prism Launcher fork) launches games through SDL;
+    # force Wayland so they render on the Wayland session.
+    environment.sessionVariables.SDL_VIDEO_DRIVER = "wayland";
+
     # Kernel tuning for performance
     boot.kernel.sysctl = {
       # Increase memory map count for modern memory-heavy games (e.g., Starfield, Hogwarts Legacy)
@@ -70,6 +74,9 @@
       wineWow64Packages.staging
       winetricks
       antimicrox
+
+      # FreesmLauncher (Prism Launcher fork) from the freesm flake input.
+      (inputs.freesm.packages.${pkgs.stdenv.hostPlatform.system}.freesmlauncher)
 
       # Emulation (RetroArch with mGBA, melonDS, and Citra 3DS cores)
       (retroarch.withCores (

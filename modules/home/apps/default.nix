@@ -8,10 +8,13 @@
 {
   imports = [
     inputs.luciole.homeModules.default
+    inputs.startpage.homeManagerModules.default
     ./bonfire-module.nix
     ./bonfire.nix
+    ./startpage.nix
     ./fastfetch.nix
     ./lazyvim
+    ./learnharness.nix
     ./luciole.nix
     ./microfetch.nix
     ./mime.nix

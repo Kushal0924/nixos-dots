@@ -1,20 +1,22 @@
--- Nix LSP comes from the system package `nil` (modules/system/packages/dev.nix),
--- so Mason must not try to install its own copy of nil_ls.
+-- Nix LSP comes from the system package `nixd` (modules/system/packages/dev.nix),
+-- so Mason must not try to install its own copy.
 return {
   {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
+        -- LazyVim's lang.nix extra enables nil_ls by default; disable it in
+        -- favour of nixd.
         nil_ls = {
+          enabled = false,
+        },
+        nixd = {
           mason = false,
-          cmd = { "nil" },
+          cmd = { "nixd" },
           settings = {
-            -- Avoid the "Some flake inputs are not available" prompt.
-            ["nil"] = {
-              nix = {
-                flake = {
-                  autoArchive = true,
-                },
+            nixd = {
+              formatting = {
+                command = { "nixfmt" },
               },
             },
           },

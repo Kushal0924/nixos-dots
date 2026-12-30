@@ -1,0 +1,849 @@
+state.sofessx8336 {
+	control.1 {
+		iface MIXER
+		name 'DAC Playback Volume'
+		value 191
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 191'
+			dbmin -9550
+			dbmax 0
+			dbvalue.0 0
+		}
+	}
+	control.2 {
+		iface MIXER
+		name 'Playback Polarity'
+		value Normal
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 Normal
+			item.1 'R Invert'
+			item.2 'L Invert'
+			item.3 'L + R Invert'
+		}
+	}
+	control.3 {
+		iface MIXER
+		name 'DAC Ramp Rate'
+		value 0
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 15'
+			dbmin 0
+			dbmax 1500
+			dbvalue.0 0
+		}
+	}
+	control.4 {
+		iface MIXER
+		name 'DRC Recovery Level'
+		value 4
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 4'
+			dbmin -125
+			dbmax 875
+			dbvalue.0 875
+		}
+	}
+	control.5 {
+		iface MIXER
+		name 'DRC Winsize'
+		value '0.25db/2  LRCK'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 '0.25db/2  LRCK'
+			item.1 '0.25db/4  LRCK'
+			item.2 '0.25db/8  LRCK'
+			item.3 '0.25db/16  LRCK'
+			item.4 '0.25db/32  LRCK'
+			item.5 '0.25db/64  LRCK'
+			item.6 '0.25db/128  LRCK'
+			item.7 '0.25db/256  LRCK'
+			item.8 '0.25db/512  LRCK'
+			item.9 '0.25db/1024  LRCK'
+			item.10 '0.25db/2048  LRCK'
+			item.11 '0.25db/4096  LRCK'
+			item.12 '0.25db/8192  LRCK'
+			item.13 '0.25db/16384  LRCK'
+			item.14 '0.25db/32768  LRCK'
+			item.15 '0.25db/65536  LRCK'
+		}
+	}
+	control.6 {
+		iface MIXER
+		name 'DRC Target Level'
+		value 15
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 15'
+			dbmin -3200
+			dbmax -200
+			dbvalue.0 -200
+		}
+	}
+	control.7 {
+		iface MIXER
+		name 'ADC Capture Volume'
+		value.0 253
+		value.1 253
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 255'
+			dbmin -9550
+			dbmax 3200
+			dbvalue.0 3100
+			dbvalue.1 3100
+		}
+	}
+	control.8 {
+		iface MIXER
+		name 'ADC PGA Volume'
+		value.0 0
+		value.1 0
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 5'
+			dbmin 0
+			dbmax 3000
+			dbvalue.0 0
+			dbvalue.1 0
+		}
+	}
+	control.9 {
+		iface MIXER
+		name 'ADC PGA Gain Volume'
+		value 10
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 10'
+			dbmin 0
+			dbmax 3000
+			dbvalue.0 3000
+		}
+	}
+	control.10 {
+		iface MIXER
+		name 'ADC PGA SE Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.11 {
+		iface MIXER
+		name 'ADC Ramp Rate'
+		value 0
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 15'
+			dbmin 0
+			dbmax 1500
+			dbvalue.0 0
+		}
+	}
+	control.12 {
+		iface MIXER
+		name 'ADC4 DRE Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.13 {
+		iface MIXER
+		name 'ADC3 DRE Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.14 {
+		iface MIXER
+		name 'ADC2 DRE Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.15 {
+		iface MIXER
+		name 'ADC1 DRE Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.16 {
+		iface MIXER
+		name 'DRE Winsize'
+		value '0.25db/2  LRCK'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 '0.25db/2  LRCK'
+			item.1 '0.25db/4  LRCK'
+			item.2 '0.25db/8  LRCK'
+			item.3 '0.25db/16  LRCK'
+			item.4 '0.25db/32  LRCK'
+			item.5 '0.25db/64  LRCK'
+			item.6 '0.25db/128  LRCK'
+			item.7 '0.25db/256  LRCK'
+			item.8 '0.25db/512  LRCK'
+			item.9 '0.25db/1024  LRCK'
+			item.10 '0.25db/2048  LRCK'
+			item.11 '0.25db/4096  LRCK'
+			item.12 '0.25db/8192  LRCK'
+			item.13 '0.25db/16384  LRCK'
+			item.14 '0.25db/32768  LRCK'
+			item.15 '0.25db/65536  LRCK'
+		}
+	}
+	control.17 {
+		iface MIXER
+		name 'DRE Gain Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.18 {
+		iface MIXER
+		name 'DRE Gain Volume'
+		value 0
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 31'
+			dbmin -9550
+			dbmax 2850
+			dbvalue.0 -9550
+		}
+	}
+	control.19 {
+		iface MIXER
+		name 'DRE Gate Volume'
+		value 0
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 7'
+			dbmin -9600
+			dbmax -5400
+			dbvalue.0 -9600
+		}
+	}
+	control.20 {
+		iface MIXER
+		name 'ALC Capture Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.21 {
+		iface MIXER
+		name 'ALC Capture Recovery Level'
+		value 0
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 4'
+			dbmin -125
+			dbmax 875
+			dbvalue.0 -125
+		}
+	}
+	control.22 {
+		iface MIXER
+		name 'ALC Capture Winsize'
+		value '0.25db/2  LRCK'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 '0.25db/2  LRCK'
+			item.1 '0.25db/4  LRCK'
+			item.2 '0.25db/8  LRCK'
+			item.3 '0.25db/16  LRCK'
+			item.4 '0.25db/32  LRCK'
+			item.5 '0.25db/64  LRCK'
+			item.6 '0.25db/128  LRCK'
+			item.7 '0.25db/256  LRCK'
+			item.8 '0.25db/512  LRCK'
+			item.9 '0.25db/1024  LRCK'
+			item.10 '0.25db/2048  LRCK'
+			item.11 '0.25db/4096  LRCK'
+			item.12 '0.25db/8192  LRCK'
+			item.13 '0.25db/16384  LRCK'
+			item.14 '0.25db/32768  LRCK'
+			item.15 '0.25db/65536  LRCK'
+		}
+	}
+	control.23 {
+		iface MIXER
+		name 'ALC Capture Target Level'
+		value 0
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 15'
+			dbmin -3200
+			dbmax -200
+			dbvalue.0 -3200
+		}
+	}
+	control.24 {
+		iface MIXER
+		name 'ADC HPF Freq Select'
+		value 8
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 1020'
+		}
+	}
+	control.25 {
+		iface MIXER
+		name CROSSTALK1
+		value 10
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 31'
+		}
+	}
+	control.26 {
+		iface MIXER
+		name CROSSTALK2
+		value 10
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 31'
+		}
+	}
+	control.27 {
+		iface MIXER
+		name 'HPL Volume'
+		value 4
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 5'
+		}
+	}
+	control.28 {
+		iface MIXER
+		name 'HPR Volume'
+		value 3
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 5'
+		}
+	}
+	control.29 {
+		iface MIXER
+		name 'HPL Playback Volume'
+		value 191
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 191'
+			dbmin -9550
+			dbmax 0
+			dbvalue.0 0
+		}
+	}
+	control.30 {
+		iface MIXER
+		name 'HPR Playback Volume'
+		value 111
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 191'
+			dbmin -9550
+			dbmax 0
+			dbvalue.0 -4000
+		}
+	}
+	control.31 {
+		iface MIXER
+		name 'SPKL Playback Volume'
+		value 191
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 191'
+			dbmin -9550
+			dbmax 0
+			dbvalue.0 0
+		}
+	}
+	control.32 {
+		iface MIXER
+		name 'SPKR Playback Volume'
+		value 191
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 191'
+			dbmin -9550
+			dbmax 0
+			dbvalue.0 0
+		}
+	}
+	control.33 {
+		iface MIXER
+		name 'HPVol SPKVol Switch'
+		value 'HPVOL: HPL+HPL, SPKVOL: HPL+HPL'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'HPVOL: HPL+HPL, SPKVOL: HPL+HPL'
+			item.1 'HPVOL: HPL+HPR, SPKVOL: HPL+HPR'
+			item.2 'HPVOL: HPL+HPL, SPKVOL: SPKL+SPKR'
+			item.3 'HPVOL: HPL+HPR, SPKVOL: SPKL+SPKR'
+		}
+	}
+	control.34 {
+		iface CARD
+		name 'Headphone Jack'
+		value false
+		comment {
+			access read
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.35 {
+		iface CARD
+		name 'Headset Mic Jack'
+		value false
+		comment {
+			access read
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.36 {
+		iface MIXER
+		name 'Speaker Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.37 {
+		iface MIXER
+		name 'Headphone Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.38 {
+		iface MIXER
+		name 'Headset Mic Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.39 {
+		iface MIXER
+		name 'Internal Mic Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.40 {
+		iface CARD
+		name 'HDMI/DP,pcm=5 Jack'
+		value false
+		comment {
+			access read
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.41 {
+		iface MIXER
+		name 'IEC958 Playback Con Mask'
+		value '0fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'
+		comment {
+			access read
+			type IEC958
+			count 1
+		}
+	}
+	control.42 {
+		iface MIXER
+		name 'IEC958 Playback Pro Mask'
+		value '0f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'
+		comment {
+			access read
+			type IEC958
+			count 1
+		}
+	}
+	control.43 {
+		iface MIXER
+		name 'IEC958 Playback Default'
+		value '0400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'
+		comment {
+			access 'read write'
+			type IEC958
+			count 1
+		}
+	}
+	control.44 {
+		iface MIXER
+		name 'IEC958 Playback Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.45 {
+		iface PCM
+		device 5
+		name ELD
+		value ''
+		comment {
+			access 'read volatile'
+			type BYTES
+			count 0
+		}
+	}
+	control.46 {
+		iface CARD
+		name 'HDMI/DP,pcm=6 Jack'
+		value false
+		comment {
+			access read
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.47 {
+		iface MIXER
+		name 'IEC958 Playback Con Mask'
+		index 1
+		value '0fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'
+		comment {
+			access read
+			type IEC958
+			count 1
+		}
+	}
+	control.48 {
+		iface MIXER
+		name 'IEC958 Playback Pro Mask'
+		index 1
+		value '0f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'
+		comment {
+			access read
+			type IEC958
+			count 1
+		}
+	}
+	control.49 {
+		iface MIXER
+		name 'IEC958 Playback Default'
+		index 1
+		value '0400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'
+		comment {
+			access 'read write'
+			type IEC958
+			count 1
+		}
+	}
+	control.50 {
+		iface MIXER
+		name 'IEC958 Playback Switch'
+		index 1
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.51 {
+		iface PCM
+		device 6
+		name ELD
+		value ''
+		comment {
+			access 'read volatile'
+			type BYTES
+			count 0
+		}
+	}
+	control.52 {
+		iface CARD
+		name 'HDMI/DP,pcm=7 Jack'
+		value false
+		comment {
+			access read
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.53 {
+		iface MIXER
+		name 'IEC958 Playback Con Mask'
+		index 2
+		value '0fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'
+		comment {
+			access read
+			type IEC958
+			count 1
+		}
+	}
+	control.54 {
+		iface MIXER
+		name 'IEC958 Playback Pro Mask'
+		index 2
+		value '0f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'
+		comment {
+			access read
+			type IEC958
+			count 1
+		}
+	}
+	control.55 {
+		iface MIXER
+		name 'IEC958 Playback Default'
+		index 2
+		value '0400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'
+		comment {
+			access 'read write'
+			type IEC958
+			count 1
+		}
+	}
+	control.56 {
+		iface MIXER
+		name 'IEC958 Playback Switch'
+		index 2
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.57 {
+		iface PCM
+		device 7
+		name ELD
+		value ''
+		comment {
+			access 'read volatile'
+			type BYTES
+			count 0
+		}
+	}
+	control.58 {
+		iface PCM
+		device 5
+		name 'Playback Channel Map'
+		value.0 0
+		value.1 0
+		value.2 0
+		value.3 0
+		value.4 0
+		value.5 0
+		value.6 0
+		value.7 0
+		comment {
+			access 'read write volatile'
+			type INTEGER
+			count 8
+			range '0 - 36'
+		}
+	}
+	control.59 {
+		iface PCM
+		device 6
+		name 'Playback Channel Map'
+		value.0 0
+		value.1 0
+		value.2 0
+		value.3 0
+		value.4 0
+		value.5 0
+		value.6 0
+		value.7 0
+		comment {
+			access 'read write volatile'
+			type INTEGER
+			count 8
+			range '0 - 36'
+		}
+	}
+	control.60 {
+		iface PCM
+		device 7
+		name 'Playback Channel Map'
+		value.0 0
+		value.1 0
+		value.2 0
+		value.3 0
+		value.4 0
+		value.5 0
+		value.6 0
+		value.7 0
+		comment {
+			access 'read write volatile'
+			type INTEGER
+			count 8
+			range '0 - 36'
+		}
+	}
+	control.61 {
+		iface MIXER
+		name 'PGA1.0 1 Master Playback Volume'
+		value.0 32
+		value.1 32
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 32'
+			dbmin -9999999
+			dbmax 0
+			dbvalue.0 0
+			dbvalue.1 0
+		}
+	}
+	control.62 {
+		iface MIXER
+		name 'PGA2.0 2 PCM 0 Capture Volume'
+		value.0 40
+		value.1 40
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 40'
+			dbmin -9999999
+			dbmax 1600
+			dbvalue.0 1600
+			dbvalue.1 1600
+		}
+	}
+	control.63 {
+		iface MIXER
+		name 'PGA5.0 5 Master Playback Volume'
+		value.0 32
+		value.1 32
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 32'
+			dbmin -9999999
+			dbmax 0
+			dbvalue.0 0
+			dbvalue.1 0
+		}
+	}
+	control.64 {
+		iface MIXER
+		name 'PGA6.0 6 Master Playback Volume'
+		value.0 32
+		value.1 32
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 32'
+			dbmin -9999999
+			dbmax 0
+			dbvalue.0 0
+			dbvalue.1 0
+		}
+	}
+	control.65 {
+		iface MIXER
+		name 'PGA7.0 7 Master Playback Volume'
+		value.0 32
+		value.1 32
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 32'
+			dbmin -9999999
+			dbmax 0
+			dbvalue.0 0
+			dbvalue.1 0
+		}
+	}
+}

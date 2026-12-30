@@ -121,8 +121,9 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
     "Mod+Ctrl+Home" = "column-move-to-first";
     "Mod+Ctrl+End" = "column-move-to-last";
 
-    "Mod+Shift+Left" = "output-focus-left";
-    "Mod+Shift+Right" = "output-focus-right";
+    # Move the focused window to the previous/next workspace.
+    "Mod+Shift+Left" = "window-move-to-workspace-previous";
+    "Mod+Shift+Right" = "window-move-to-workspace-next";
     "Mod+Shift+Up" = "output-focus-up";
     "Mod+Shift+Down" = "output-focus-down";
 
@@ -179,17 +180,18 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
     "Mod+Ctrl+Shift+WheelUp" = "column-move-left";
 
     # Five workspaces, named 一..五 in settings.nix; 6..9 have no binds.
-    "Mod+1" = "workspace-switch 1";
-    "Mod+2" = "workspace-switch 2";
-    "Mod+3" = "workspace-switch 3";
-    "Mod+4" = "workspace-switch 4";
-    "Mod+5" = "workspace-switch 5";
+    # Bare numbers are workspace names, so select positions with --index.
+    "Mod+1" = "workspace-switch --index 1";
+    "Mod+2" = "workspace-switch --index 2";
+    "Mod+3" = "workspace-switch --index 3";
+    "Mod+4" = "workspace-switch --index 4";
+    "Mod+5" = "workspace-switch --index 5";
 
-    "Mod+Ctrl+1" = "column-move-to-workspace 1";
-    "Mod+Ctrl+2" = "column-move-to-workspace 2";
-    "Mod+Ctrl+3" = "column-move-to-workspace 3";
-    "Mod+Ctrl+4" = "column-move-to-workspace 4";
-    "Mod+Ctrl+5" = "column-move-to-workspace 5";
+    "Mod+Ctrl+1" = "column-move-to-workspace --index 1";
+    "Mod+Ctrl+2" = "column-move-to-workspace --index 2";
+    "Mod+Ctrl+3" = "column-move-to-workspace --index 3";
+    "Mod+Ctrl+4" = "column-move-to-workspace --index 4";
+    "Mod+Ctrl+5" = "column-move-to-workspace --index 5";
 
     "Mod+Tab" = "workspace-previous";
 
@@ -237,8 +239,9 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
       repeat = false;
     };
 
-    # Screenshots, through Noctalia so its editor and output policy apply
-    # (niri's own screenshot actions have no umbriel equivalent).
+    # Screenshots and screen recording, through Noctalia so its editor and
+    # output policy apply (niri's own screenshot actions have no umbriel
+    # equivalent).
     "Ctrl+Shift+1" = {
       action = "spawn noctalia msg screenshot-region";
       repeat = false;
@@ -246,6 +249,16 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
 
     "Ctrl+Shift+2" = {
       action = "spawn noctalia msg screenshot-fullscreen";
+      repeat = false;
+    };
+
+    "Ctrl+Shift+3" = {
+      action = "spawn noctalia msg screenshot-window";
+      repeat = false;
+    };
+
+    "Ctrl+Shift+4" = {
+      action = "spawn noctalia msg plugin noctalia/screen_recorder:service all toggle";
       repeat = false;
     };
   };
