@@ -14,6 +14,76 @@ let
   system = pkgs.stdenv.hostPlatform.system;
   readest-theme = inputs.noctalia-readest-theme.packages.${system}.default;
   webapp-theme = inputs.noctalia-webapp-theme.packages.${system}.default;
+
+  loginBoxSettings = {
+    background_opacity = 0.88;
+    background_radius = 12.0;
+    center_password_text = false;
+    input_opacity = 1.0;
+    input_radius = 6.0;
+    layout = "regular";
+    show_caps_lock = true;
+    show_keyboard_layout = true;
+    show_login_button = true;
+    show_media = true;
+    show_media_controls = true;
+    show_password_reveal = true;
+    show_session_buttons = true;
+    show_unlock_hint = true;
+    show_weather = true;
+  };
+
+  loginBoxes =
+    lib.mapAttrs'
+      (
+        output:
+        {
+          background_color,
+          cx,
+          cy,
+          placement_height,
+          placement_width,
+        }:
+        lib.nameValuePair "lockscreen-login-box@${output}" {
+          box_height = 196.0;
+          box_width = 810.0;
+          inherit
+            cx
+            cy
+            output
+            placement_height
+            placement_width
+            ;
+          rotation = 0.0;
+          settings = loginBoxSettings // {
+            inherit background_color;
+          };
+          type = "login_box";
+        }
+      )
+      {
+        "DVI-I-1" = {
+          background_color = "surface_container";
+          cx = 960.0;
+          cy = 898.0;
+          placement_height = 1080.0;
+          placement_width = 1920.0;
+        };
+        "HDMI-A-1" = {
+          background_color = "surface_container";
+          cx = 680.0;
+          cy = 586.0;
+          placement_height = 768.0;
+          placement_width = 1360.0;
+        };
+        "eDP-1" = {
+          background_color = "surface";
+          cx = 835.0;
+          cy = 742.0;
+          placement_height = 939.0;
+          placement_width = 1669.0;
+        };
+      };
 in
 lib.mkIf osConfig.dotfiles.desktop.enable {
   programs.noctalia = {
@@ -146,95 +216,7 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
           visible = true;
         };
         schema_version = 2;
-        widget = {
-          "lockscreen-login-box@DVI-I-1" = {
-            box_height = 196.0;
-            box_width = 810.0;
-            cx = 960.0;
-            cy = 898.0;
-            output = "DVI-I-1";
-            placement_height = 1080.0;
-            placement_width = 1920.0;
-            rotation = 0.0;
-            settings = {
-              background_color = "surface_container";
-              background_opacity = 0.88;
-              background_radius = 12.0;
-              center_password_text = false;
-              input_opacity = 1.0;
-              input_radius = 6.0;
-              layout = "regular";
-              show_caps_lock = true;
-              show_keyboard_layout = true;
-              show_login_button = true;
-              show_media = true;
-              show_media_controls = true;
-              show_password_reveal = true;
-              show_session_buttons = true;
-              show_unlock_hint = true;
-              show_weather = true;
-            };
-            type = "login_box";
-          };
-          "lockscreen-login-box@HDMI-A-1" = {
-            box_height = 196.0;
-            box_width = 810.0;
-            cx = 680.0;
-            cy = 586.0;
-            output = "HDMI-A-1";
-            placement_height = 768.0;
-            placement_width = 1360.0;
-            rotation = 0.0;
-            settings = {
-              background_color = "surface_container";
-              background_opacity = 0.88;
-              background_radius = 12.0;
-              center_password_text = false;
-              input_opacity = 1.0;
-              input_radius = 6.0;
-              layout = "regular";
-              show_caps_lock = true;
-              show_keyboard_layout = true;
-              show_login_button = true;
-              show_media = true;
-              show_media_controls = true;
-              show_password_reveal = true;
-              show_session_buttons = true;
-              show_unlock_hint = true;
-              show_weather = true;
-            };
-            type = "login_box";
-          };
-          "lockscreen-login-box@eDP-1" = {
-            box_height = 196.0;
-            box_width = 810.0;
-            cx = 835.0;
-            cy = 742.0;
-            output = "eDP-1";
-            placement_height = 939.0;
-            placement_width = 1669.0;
-            rotation = 0.0;
-            settings = {
-              background_color = "surface";
-              background_opacity = 0.88;
-              background_radius = 12.0;
-              center_password_text = false;
-              input_opacity = 1.0;
-              input_radius = 6.0;
-              layout = "regular";
-              show_caps_lock = true;
-              show_keyboard_layout = true;
-              show_login_button = true;
-              show_media = true;
-              show_media_controls = true;
-              show_password_reveal = true;
-              show_session_buttons = true;
-              show_unlock_hint = true;
-              show_weather = true;
-            };
-            type = "login_box";
-          };
-        };
+        widget = loginBoxes;
         widget_order = [
           "lockscreen-login-box@eDP-1"
           "lockscreen-login-box@DVI-I-1"
@@ -359,8 +341,10 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
         enabled = true;
         last.path = "${config.home.homeDirectory}/Pictures/Wallpapers/personal/wallhaven-vp3lw5-gruvbox-material-dark.png";
         monitors = {
-          "HDMI-A-1".path = "${config.home.homeDirectory}/Pictures/Wallpapers/personal/lil_raven-rosepine.png";
-          "eDP-1".path = "${config.home.homeDirectory}/Pictures/Wallpapers/personal/wallhaven-vp3lw5-gruvbox-material-dark.png";
+          "HDMI-A-1".path =
+            "${config.home.homeDirectory}/Pictures/Wallpapers/personal/lil_raven-rosepine.png";
+          "eDP-1".path =
+            "${config.home.homeDirectory}/Pictures/Wallpapers/personal/wallhaven-vp3lw5-gruvbox-material-dark.png";
         };
       };
 
@@ -385,15 +369,20 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
           tooltip_format = "{:%A, %d  %B  %Y}";
         };
         control-center = {
-          capsule = false;
-          custom_image = "${../../../assets/nixos-gruvbox-transparent.svg}";
+          capsule = true;
+          capsule_fill = "hover";
+          capsule_padding = 0;
+          color = "surface";
+          custom_image = "";
+          custom_label = "";
+          glyph = "";
           scale = 2.0;
+          show_glyph = false;
         };
         launcher = {
           capsule = false;
           color = "primary";
-          custom_image = "${../../../assets/nixos-gruvbox-transparent.svg}";
-          custom_image_colorize = true;
+          custom_image = "";
           glyph = "searc";
           scale = 1.9;
         };
@@ -483,6 +472,7 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
   xdg.configFile = {
     "noctalia/palettes/Bocchi.json".source = ./palettes/bocchi.json;
     "noctalia/palettes/Matcha Latte.json".source = ./palettes/matcha-latte.json;
+    "noctalia/palettes/Monokai Octagon.json".source = ./palettes/monokai-octagon.json;
     "noctalia/palettes/Monokai Ristretto.json".source = ./palettes/monokai-ristretto.json;
   };
 }

@@ -1,6 +1,7 @@
 # LearnHarness ships only as an AppImage. Keep the file outside the Nix store
 # and launch it through appimage-run so it shows up in the desktop launcher.
 {
+  config,
   lib,
   osConfig,
   pkgs,
@@ -8,7 +9,7 @@
 }:
 
 let
-  appImage = "/home/mordred/Applications/LearnHarness-0.9.3-x86_64.AppImage";
+  appImage = "${config.home.homeDirectory}/Applications/LearnHarness-0.9.3-x86_64.AppImage";
 
   learnharness = pkgs.writeShellScriptBin "learnharness" ''
     exec ${lib.getExe pkgs.appimage-run} ${lib.escapeShellArg appImage} "$@"

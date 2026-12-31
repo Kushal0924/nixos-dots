@@ -74,7 +74,7 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
         ];
         title_align = "center";
         button_position = "left";
-        button_corner_radius = -1;
+        button_corner_radius = 3;
         font = "Annotation Mono Bold 11";
       };
 
