@@ -179,7 +179,7 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
     "Mod+Ctrl+Shift+WheelDown" = "column-move-right";
     "Mod+Ctrl+Shift+WheelUp" = "column-move-left";
 
-    # Five workspaces, named 一..五 in settings.nix; 6..9 have no binds.
+    # Five workspaces, named 1..5 in settings.nix; 6..9 have no binds.
     # Bare numbers are workspace names, so select positions with --index.
     "Mod+1" = "workspace-switch --index 1";
     "Mod+2" = "workspace-switch --index 2";

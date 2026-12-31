@@ -32,11 +32,11 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
       scale = 1.15;
       workspace_axis = "horizontal";
       workspaces = [
-        "一"
-        "二"
-        "三"
-        "四"
-        "五"
+        "1"
+        "2"
+        "3"
+        "4"
+        "5"
       ];
     };
 

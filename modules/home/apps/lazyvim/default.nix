@@ -20,6 +20,9 @@ lib.mkIf osConfig.dotfiles.apps.lazyvim.enable {
       mkdir -p "$nvimConfig"
       cp -Rn ${./starter}/. "$nvimConfig"/
     fi
+    # Nix-store files are read-only, but the LazyVim config must stay mutable
+    # for lazy.nvim, Noctalia's template hook and user edits.
+    chmod -R u+w "$nvimConfig"
     # Seed LazyVim's state up front: the Noctalia template checks for this
     # file, and the snacks picker extra avoids the dashboard falling back to
     # fzf-lua (which needs a standalone fzf binary).
@@ -28,10 +31,12 @@ lib.mkIf osConfig.dotfiles.apps.lazyvim.enable {
     fi
   '';
 
-  programs.noctalia.settings.theme.templates.user.lazyvim = lib.mkIf osConfig.dotfiles.desktop.enable {
-    input_path = "${template}/noctalia.lua";
-    output_path = "$XDG_CONFIG_HOME/nvim/colors/noctalia.lua";
-    post_hook = "PATH=${lib.makeBinPath [ pkgs.procps ]}:$PATH bash '${template}/apply.sh'";
-    requires_path = "$XDG_CONFIG_HOME/nvim/lazyvim.json";
-  };
+  programs.noctalia.settings.theme.templates.user.lazyvim =
+    lib.mkIf osConfig.dotfiles.desktop.enable
+      {
+        input_path = "${template}/noctalia.lua";
+        output_path = "$XDG_CONFIG_HOME/nvim/colors/noctalia.lua";
+        post_hook = "PATH=${lib.makeBinPath [ pkgs.procps ]}:$PATH bash '${template}/apply.sh'";
+        requires_path = "$XDG_CONFIG_HOME/nvim/lazyvim.json";
+      };
 }

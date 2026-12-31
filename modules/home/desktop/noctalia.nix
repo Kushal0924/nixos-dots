@@ -32,29 +32,10 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
             {
               accordion = false;
               accordion_direction = "end";
-              border = "";
-              border_width = 2.0;
-              enabled = true;
-              fill = "surface_container";
-              id = "g1";
-              members = [
-                "network"
-                "spacer_3"
-                "bluetooth"
-                "spacer_14"
-                "volume"
-                "spacer_4"
-                "battery"
-              ];
-              opacity = 1.0;
-              padding = 6.0;
-            }
-            {
-              accordion = false;
-              accordion_direction = "end";
               border_width = 1.0;
               enabled = true;
-              fill = "surface_container";
+              fill = "primary";
+              foreground = "surface";
               id = "g2";
               members = [
                 "tray"
@@ -64,11 +45,16 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
               padding = 6.0;
             }
           ];
+          capsule_radius = 2;
           capsule_thickness = 0.73;
           end = [
             "group:g2"
             "spacer_2"
-            "group:g1"
+            "network"
+            "spacer_3"
+            "volume"
+            "spacer_4"
+            "battery"
           ];
           margin_ends = 0;
           position = "top";
@@ -100,6 +86,7 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
       };
 
       dock = {
+        auto_hide = true;
         background_opacity = 1.0;
         border = "primary";
         enabled = true;
@@ -118,7 +105,7 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
         reserve_space = false;
         shadow = false;
         show_dots = true;
-        smart_auto_hide = true;
+        smart_auto_hide = false;
       };
 
       hot_corners.top_left = {
@@ -276,8 +263,9 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
         launcher.track_usage = false;
         panel = {
           control_center_placement = "floating";
-          control_center_position = "top_left";
+          control_center_position = "auto";
           launcher_position = "center";
+          open_near_click_control_center = true;
           open_near_click_launcher = true;
           shadow = false;
           transparency_mode = "solid";
@@ -296,7 +284,7 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
       theme = {
         builtin = "Gruvbox";
         community_palette = "Gruvbox Material Hard";
-        custom_palette = "Matcha Latte";
+        custom_palette = "Bocchi";
         mode = "dark";
         source = "community";
         templates = {
@@ -366,20 +354,35 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
       };
 
       wallpaper = {
-        enabled = true;
+        default.path = "${config.home.homeDirectory}/Pictures/Wallpapers/personal/wallhaven-vp3lw5-gruvbox-material-dark.png";
         directory = "~/Pictures/Wallpapers";
+        enabled = true;
+        last.path = "${config.home.homeDirectory}/Pictures/Wallpapers/personal/wallhaven-vp3lw5-gruvbox-material-dark.png";
+        monitors = {
+          "HDMI-A-1".path = "${config.home.homeDirectory}/Pictures/Wallpapers/personal/lil_raven-rosepine.png";
+          "eDP-1".path = "${config.home.homeDirectory}/Pictures/Wallpapers/personal/wallhaven-vp3lw5-gruvbox-material-dark.png";
+        };
       };
 
       widget = {
         battery = {
+          capsule_fill = "hover";
+          color = "surface";
+          custom_label = "Battery:";
+          display_mode = "none";
+          glyph_position = "after";
+          hide_when_full = true;
           scale = 1.2;
-          show_label = false;
+          show_label = true;
         };
         bluetooth.scale = 1.2;
         brightness.show_label = false;
         clock = {
           anchor = true;
+          capsule_fill = "tertiary";
+          color = "surface";
           scale = 1.2;
+          tooltip_format = "{:%A, %d  %B  %Y}";
         };
         control-center = {
           capsule = false;
@@ -396,13 +399,22 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
         };
         media = {
           capsule = true;
+          capsule_fill = "error";
+          capsule_foreground = "surface";
+          color = "surface";
           hide_when_no_media = true;
+          icon_color = "surface";
           max_length = 305;
           min_length = 173;
-          scale = 1.5;
+          scale = 1.2;
           title_scroll = "always";
         };
-        network.show_label = false;
+        network = {
+          capsule_fill = "on_secondary_container";
+          color = "surface";
+          glyph_position = "after";
+          show_label = true;
+        };
         notifications.scale = 1.2;
         spacer_2.type = "spacer";
         spacer_3.type = "spacer";
@@ -420,7 +432,10 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
         spacer_12.type = "spacer";
         spacer_13.type = "spacer";
         spacer_14.type = "spacer";
-        spacer_15.type = "spacer";
+        spacer_15 = {
+          length = 30;
+          type = "spacer";
+        };
         taskbar = {
           icon_scale = 1.5;
           item_spacing = 8;
@@ -438,15 +453,25 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
           scale = 1.2;
         };
         volume = {
+          capsule_fill = "error";
+          color = "surface";
+          custom_label = "Volume:";
           scale = 1.2;
-          show_label = false;
+          show_glyph = false;
+          show_label = true;
         };
         workspaces = {
-          capsule = false;
+          active_pill_size = 1.0;
+          capsule = true;
+          capsule_fill = "#D3869B";
+          capsule_radius = 2;
           empty_color = "surface_container_highest";
-          occupied_color = "tertiary";
+          focused_color = "shadow";
+          occupied_color = "surface";
+          scale = 1.45;
           separator_color = "on_primary_container";
-          show_labels = false;
+          show_labels = true;
+          style = "minimal";
         };
       };
     };

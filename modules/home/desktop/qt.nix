@@ -55,9 +55,7 @@ lib.mkIf osConfig.dotfiles.desktop.enable {
   home.activation.kritaNoctaliaTheme = lib.mkIf osConfig.dotfiles.apps.krita.enable (
     lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       mkdir -p "$HOME/.config"
-      ${
-        lib.getExe' pkgs.kdePackages.kconfig "kwriteconfig6"
-      } --file "$HOME/.config/kritarc" --group theme --key Theme noctalia
+      ${lib.getExe' pkgs.kdePackages.kconfig "kwriteconfig6"} --file "$HOME/.config/kritarc" --group theme --key Theme noctalia
     ''
   );
 }
